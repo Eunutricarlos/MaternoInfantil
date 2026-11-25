@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materno-Infantil · 1ª e 2ª Provas | Gestação, Lactação, Infância e Exames</title>
+<meta name="description" content="Revisão da 1ª e 2ª provas de Nutrição Materno-Infantil: gestação, lactação, infância e exames. Resumos, calculadoras, flashcards, simulados e banco de questões.">
+<meta name="theme-color" content="#0e6b6f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (edite as cores aqui) ===== */
+:root{--bg:#f4f7f8;--card:#fff;--ink:#12272e;--mut:#5a6f76;--pri:#0e6b6f;--acc:#a23b72;--line:#dbe5e7;--soft:#e4f1f1;--warn:#fbeaf2;--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a1e;--card:#15262b;--ink:#e6f0f1;--mut:#9bb0b5;--pri:#4fc1c4;--acc:#e58ab9;--line:#25393f;--soft:#1a3238;--warn:#2e2030}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--pri)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:99}
+/* ===== Layout ===== */
+header{position:fixed;inset:0 0 auto 0;height:60px;display:flex;gap:10px;align-items:center;padding:0 14px;background:var(--card);border-bottom:1px solid var(--line);z-index:20}
+.brand{font:700 1.1rem Fraunces,serif;color:var(--pri);text-decoration:none;white-space:nowrap}
+#menuBtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;width:42px;height:42px;font-size:20px}
+#q{flex:1;min-width:0;max-width:460px;margin-left:auto;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+aside{position:fixed;top:60px;bottom:0;left:0;width:300px;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:16px;z-index:15;transition:transform .25s}
+aside h3{font:600 .8rem Inter;color:var(--mut);margin:18px 0 6px}
+aside a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.93rem}
+aside a:hover{background:var(--soft)}aside a.on{background:var(--pri);color:#fff}
+aside a.ok::after{content:" ✓";color:var(--acc)}aside a.on.ok::after{color:#fff}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+main{margin:60px 0 0 300px;padding:28px clamp(16px,4vw,48px) 90px;max-width:1000px;outline:0}
+#ov{display:none;position:fixed;inset:60px 0 0 0;background:#0007;z-index:14}
+@media(max-width:860px){aside{transform:translateX(-105%);width:min(310px,86vw)}body.open aside{transform:none}body.open #ov{display:block}main{margin-left:0}}
+@media(min-width:861px){#menuBtn{display:none}}
+/* ===== Componentes ===== */
+.crumb{color:var(--acc);font-weight:600;font-size:.9rem;margin:0}
+.call{border-radius:var(--r);padding:14px 18px;margin:14px 0;border:1px solid var(--line)}.call p{margin:.2em 0 0}
+.sum{background:var(--soft)}.exam{background:var(--warn);border-color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.btn,.tools button,.pn a{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;text-decoration:none;display:inline-block}
+.btn.pri,.tools .pri{background:var(--pri);color:#fff;border-color:var(--pri)}html .btn.pri{color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+summary{padding:14px 18px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--acc);font-size:1.3rem;line-height:1}details[open] summary::after{content:"−"}
+.bd{padding:0 18px 16px}.bd ul{padding-left:20px;margin:.4em 0}.bd li{margin:.3em 0}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:480px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0 24px}
+.tc{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.tc:hover{border-color:var(--pri);transform:translateY(-2px)}.tc b{display:block}.tc span{font-size:.86rem;color:var(--mut)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.stats div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}.stats b{font:700 1.6rem Fraunces,serif;color:var(--pri);display:block}
+.tl{display:flex;border-radius:12px;overflow:hidden;margin:18px 0 6px;font-size:.85rem;color:#fff;text-align:center}
+.tl div{padding:12px 4px}.tl .a{flex:13;background:#3d8f93}.tl .b{flex:14;background:#0e6b6f}.tl .c{flex:13;background:#0a4f52}.tl .d{flex:12;background:#a23b72}
+.fc{min-height:230px;display:grid;place-items:center;text-align:center;padding:28px;background:var(--card);border:2px solid var(--pri);border-radius:18px;font-size:1.15rem;cursor:pointer;margin:14px 0}
+.fc.back{background:var(--soft);border-color:var(--acc)}.fc small{display:block;color:var(--mut);font-size:.8rem;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.op{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.op:hover:not(:disabled){border-color:var(--pri)}.op.ok{background:#d9f2e3;border-color:#2e9e5b;color:#0d3b20}.op.no{background:#fbdcdc;border-color:#c0392b;color:#5a1310}
+.ex{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:8px 0}
+#top{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;display:none;z-index:10}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical}
+.cf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0}.fl{display:block;font-size:.88rem;color:var(--mut)}.fl span{display:block;margin-bottom:4px}.fl input,.fl select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+mark{background:#ffe08a;color:#000;border-radius:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header>
+<button id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="side">☰</button>
+<a class="brand" href="#/inicio">Materno-Infantil</a>
+<input id="q" type="search" placeholder="Buscar assunto (ex.: ferro, pega, ocitocina)" aria-label="Buscar assuntos" autocomplete="off">
+</header>
+<aside id="side" aria-label="Menu de assuntos"></aside><div id="ov"></div>
+<main id="main" tabindex="-1"></main>
+<button id="top" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* ==========================================================
+   DADOS — para editar o conteúdo, altere os arrays T, F e B.
+   T = assuntos | F = flashcards [pergunta, resposta] | B = banco de questões
+   ========================================================== */
+const T=[
+{id:"trimestres",g:"Gestação",t:"Trimestres e crescimento fetal",
+s:"A gestação tem 40 semanas e 3 trimestres. O feto passa da multiplicação de células (hiperplasia) para o aumento do tamanho delas (hipertrofia).",
+p:"Peso fetal médio (slides): 12ª sem = 300 g, 27ª = 1000 g, 38ª = 3000 g. O marco de 28 semanas é ponto crítico. Folato até o fim do 1º trimestre (tubo neural).",
+sec:[
+["Crescimento por trimestre",`<div class=tw><table><tr><th>Trimestre<th>Crescimento<th>Velocidade<th>Peso médio</tr><tr><td>1º<td>Hiperplasia<td>Lenta<td>12ª sem: 300 g</tr><tr><td>2º<td>Hiperplasia + hipertrofia<td>Acelerada<td>27ª sem: 1000 g</tr><tr><td>3º<td>Hipertrofia<td>Máxima<td>38ª sem: 3000 g</tr></table></div><p><b>Por que importa:</b> uma agressão nutricional na fase de hiperplasia reduz o número de células (efeito mais duradouro); na hipertrofia, reduz o tamanho delas (mais recuperável).</p>`],
+["1º trimestre",`<ul><li>Intensa divisão celular: a saúde do embrião depende do estado nutricional pré-gestacional (reservas de energia, vitaminas e minerais).</li><li>Formação do tubo neural: administrar folato até o fim do 1º trimestre.</li><li>Peso esperado: perda de até 3 kg (enjoos e vômitos) ou ganho de até 2 kg.</li></ul>`],
+["2º e 3º trimestres",`<ul><li>O meio externo passa a influenciar direto o feto: ganho de peso adequado, ingestão de energia e nutrientes, estilo de vida e fator emocional.</li><li>Marco de 28 semanas: consequências imediatas e futuras para mãe e feto.</li><li>Adipócitos fetais surgem a partir do 4º mês; no último trimestre, o ganho de peso materno estimula a massa muscular fetal.</li></ul>`],
+["Fatores de risco gestacional",`<ul><li><b>Inalteráveis:</b> idade &lt;15 ou &gt;35 anos, doenças crônicas, altura &lt;1,45 m, paridade.</li><li><b>Estilo de vida:</b> tabagismo, álcool, drogas, IMC extremo, inatividade, má alimentação.</li><li><b>Sociais:</b> violência, isolamento, habitação vulnerável, baixa escolaridade.</li><li>É o momento crítico para educação nutricional.</li></ul>`]]},
+{id:"placenta",g:"Gestação",t:"Placenta e hormônios",
+s:"A placenta transporta nutrientes e O2, elimina resíduos fetais e produz os hormônios que sustentam a gestação.",
+p:"Placenta: 51 g (10–12 sem) até 500 g no final. Progesterona = relaxa musculatura lisa (constipação). Lactogênio placentário = antagoniza insulina (risco de DMG).",
+sec:[
+["Funções da placenta",`<ul><li><b>Transporte:</b> oxigênio e nutrientes da mãe para o feto.</li><li><b>Eliminação:</b> produtos do metabolismo fetal.</li><li><b>Síntese:</b> hormônios do crescimento e desenvolvimento fetal.</li></ul>`],
+["Hormônios placentários",`<div class=tw><table><tr><th>Hormônio<th>Ação<th>Consequência clínica</tr><tr><td>HCG<td>Inibe contração uterina, estimula relaxina até a placenta produzir progesterona<td>Detectado no sangue (8 dias) e na urina (15 dias)</tr><tr><td>Tireoidianos<td>Regulam metabolismo; o feto depende 100% da mãe nos primeiros meses<td>Atenção ao iodo</tr><tr><td>Progesterona<td>Relaxa músculo liso do útero e do intestino; mamogênese<td>Mais absorção, porém constipação</tr><tr><td>Estrogênio<td>Elasticidade uterina; reduz proteínas séricas; afeta tireoide<td>Albumina sérica menor</tr><tr><td>Lactogênio placentário<td>Antagoniza a insulina: mais glicose no sangue, proteína depositada no tecido<td>Poupa glicose para o feto</tr><tr><td>Insulina<td>Resposta normal no início; resistência no final (ação reduzida em 50–60%)<td>Base do diabetes gestacional</tr></table></div>`]]},
+{id:"adaptacoes",g:"Gestação",t:"Adaptações maternas",
+s:"Mudanças fisiológicas garantem gestação, parto e lactação, mas aumentam a vulnerabilidade nutricional.",
+p:"Hemodiluição: plasma +50% e massa de Hb +20% = queda de 20% na concentração de Hb e 15% no Ht, com VCM e HCM inalterados. Ureia e creatinina caem.",
+sec:[
+["Sangue e coração",`<ul><li>Volume plasmático +50%; massa de hemoglobina +20%; débito cardíaco +30–50% (mantido até o fim).</li><li><b>Por que acontece:</b> o plasma cresce mais que as hemácias (ação de estrogênio e progesterona).</li><li><b>Laboratório:</b> a “anemia fisiológica” tem VCM/HCM normais; anemia ferropriva mostra microcitose e ferritina baixa.</li></ul>`],
+["Metabolismo",`<ul><li>Metabolismo basal aumenta 15–20%.</li><li>No último trimestre, 50–70% das kcal diárias vão ao feto como glicose; 20% da energia vem de aminoácidos; o restante, de lipídios.</li></ul>`],
+["Respiratório e renal",`<ul><li>Hiperventilação (progesterona e estrogênio) para suprir 20% a mais de O2; no final, o útero restringe o diafragma (respiração curta, “ofegante”).</li><li>Fluxo plasmático renal até +70% e filtração glomerular +50%: ureia e creatinina séricas diminuem (valores “normais” de não gestante indicam risco).</li></ul>`],
+["Trato gastrointestinal",`<ul><li><b>Sensorial:</b> olfato aumentado no 1º trimestre, principal causa de náuseas e vômitos.</li><li><b>Gástrico:</b> menor tônus, menos HCl, esvaziamento lento (refluxo).</li><li><b>Intestinal:</b> cólon lento: mais absorção, porém constipação.</li></ul>`]]},
+{id:"ganho",g:"Gestação",t:"Ganho de peso gestacional (conceitual)",
+s:"O ganho de peso adequado reflete e influencia a saúde da mãe e do feto. A meta depende do IMC pré-gestacional.",
+p:"Não se recomenda perder peso na gestação, nem com sobrepeso ou obesidade. Ganho insuficiente = baixo peso ao nascer; ganho excessivo = macrossomia, DMG, hipertensão e retenção de peso pós-parto.",
+sec:[
+["Como pensar o ganho",`<ul><li>A faixa de ganho é definida pelo estado nutricional antes da gestação: quem começa com baixo peso precisa ganhar mais; quem começa com sobrepeso ou obesidade, menos.</li><li>Acompanha-se o ganho em cada consulta, na curva da Caderneta da Gestante, e não só o peso final.</li><li>No 1º trimestre o ganho é pequeno e pode haver perda leve por náuseas; o maior ganho ocorre no 2º e 3º trimestres.</li></ul>`],
+["Riscos do ganho inadequado",`<div class=tw><table><tr><th>Ganho<th>Possíveis consequências</tr><tr><td>Insuficiente<td>Restrição de crescimento, baixo peso ao nascer, prematuridade, menor reserva para a lactação</tr><tr><td>Excessivo<td>Macrossomia, diabetes gestacional, hipertensão/pré-eclâmpsia, cesárea, retenção de peso no pós-parto</tr></table></div>`],
+["Para onde vai o peso ganho",`<p>Feto, placenta, líquido amniótico, útero, mamas, volume sanguíneo, líquido extracelular e uma reserva de gordura materna que ajuda na lactação. Por isso o ganho não é só “gordura a perder”.</p>`],
+["Conduta conceitual",`<ul><li><b>Baixo peso:</b> investigar história alimentar, hiperêmese, infecções e anemia; orientar ganho adequado.</li><li><b>Eutrofia:</b> manter hábitos saudáveis.</li><li><b>Sobrepeso/obesidade:</b> investigar edema, diabetes, polidrâmnio, macrossomia e pré-eclâmpsia; promover hábitos saudáveis, nunca perda de peso.</li></ul>`]]},
+{id:"necessidades",g:"Gestação",t:"Necessidades nutricionais e cuidados alimentares",
+s:"A energia aumenta pouco e só a partir do 2º trimestre; o que cresce muito é a necessidade de micronutrientes. Vale mais a qualidade da dieta do que a quantidade.",
+p:"Não se come “por dois”. Água em torno de 3 L/dia. Evitar álcool, tabaco, alimentos crus ou malpassados, queijos não pasteurizados e excesso de ultraprocessados.",
+sec:[
+["Energia e macronutrientes (conceitual)",`<ul><li><b>Energia:</b> acréscimo modesto a partir do 2º trimestre; o 1º trimestre praticamente não exige adicional.</li><li><b>Carboidratos:</b> principal fonte de energia e de glicose fetal; priorizar integrais e fibras (ajudam na constipação).</li><li><b>Proteínas:</b> necessidade maior para tecidos fetais, placenta, útero, mamas e expansão do sangue.</li><li><b>Lipídios:</b> qualidade importa; limitar saturados e trans e garantir ômega-3 (DHA).</li><li><b>Água:</b> o aumento do plasma e do líquido amniótico eleva a necessidade.</li></ul>`],
+["Cuidados alimentares",`<ul><li>6 refeições em intervalos curtos, incluindo lácteos, feijão, hortaliças e frutas.</li><li>Evitar álcool e tabaco (malformações, restrição de crescimento); cafeína com moderação.</li><li>Evitar carnes cruas ou malpassadas, ovos crus, queijos não pasteurizados, hortaliças mal higienizadas (toxoplasmose, listeriose, salmonelose) e peixes com muito mercúrio.</li><li>Controlar bebidas açucaradas, embutidos e ultraprocessados.</li><li>Gestantes vegetarianas: atenção a ferro, B12, zinco e cálcio.</li></ul>`]]},
+{id:"micros",g:"Gestação",t:"Micronutrientes essenciais",
+s:"A energia aumenta pouco, mas a necessidade de micronutrientes aumenta muito: a preocupação é a qualidade da dieta.",
+p:"Folato 600 µg; ferro 27 mg (2º e 3º tri); vitamina A 770 µg (excesso causa defeitos congênitos); cálcio 1000 mg (1300 mg em adolescentes); DHA 200 mg/dia.",
+sec:[
+["Tabela de recomendações",`<div class=tw><table><tr><th>Nutriente<th>Gestante<th>Não gestante</tr><tr><td>Vitamina A<td>770 µg<td>700 µg</tr><tr><td>Vitamina C<td>85 mg<td>75 mg</tr><tr><td>Folato<td>600 µg ↑<td>400 µg</tr><tr><td>Vitamina D<td>15 µg<td>15 µg</tr><tr><td>Vitamina E<td>15 µg<td>15 µg</tr><tr><td>Cálcio<td>1000 mg<td>1000 mg</tr><tr><td>Ferro<td>27 mg ↑<td>18 mg</tr><tr><td>Iodo<td>220 µg<td>150 µg</tr><tr><td>Magnésio<td>350 mg<td>310 mg</tr></table></div>`],
+["Folato e ferro",`<ul><li><b>Folato:</b> metilfolato é a forma ativa; deficiência causa defeitos do tubo neural. 600 µg = 200 da alimentação + 400 sintético. Fontes: levedo de cerveja, fígado, folhosos escuros, leguminosas.</li><li><b>Ferro:</b> expansão da massa eritrocitária, crescimento fetal/placentário. RDA 27 mg (máx. 45 mg); a OMS indica suplementação. Fontes: fígado, carnes, folhosos, feijões.</li></ul>`],
+["Vitamina D, cálcio e vitamina A",`<ul><li><b>Vit. D (deficiência):</b> hipocalcemia neonatal, hipoplasia do esmalte, osteomalácia materna.</li><li><b>Cálcio (deficiência):</b> prejuízo ao crescimento fetal, alterações de pressão, contrações e parto prematuro.</li><li><b>Vit. A:</b> desenvolvimento fetal, imunidade, placenta. Retinol (fígado, leite integral, queijos) e carotenoides (folhosos, cenoura, manga, mamão).</li></ul>`],
+["Ácidos graxos",`<ul><li><b>EPA:</b> anti-inflamatório, evita trombos, protege o coração.</li><li><b>DHA:</b> SNC fetal e retina; suplementar 200 mg/dia em gestantes e lactantes no Brasil (baixo consumo de peixes).</li></ul>`]]},
+{id:"clinica",g:"Gestação",t:"Cardápio e intercorrências",
+s:"A avaliação clínica precede a dieta. O plano tem 6 refeições em intervalos de 2 a 3 horas e adapta-se aos sintomas de cada fase.",
+p:"Lácteos 3 porções/dia; feijão ≥4×/semana; peixes 2–3×/semana. Náuseas: 1º tri. Constipação: a partir da 20ª semana.",
+sec:[
+["Arquitetura do cardápio",`<ul><li>3 porções de lácteos/dia para 1.000 mg de cálcio.</li><li>Carnes vermelhas ou brancas (ferro heme); peixes 2–3×/semana; atenção a gestantes vegetarianas.</li><li>Feijão ≥4×/semana, hortaliças e frutas diariamente.</li><li>Controlar bebidas açucaradas (inclusive sucos naturais), ultraprocessados, embutidos e carnes processadas.</li></ul>`],
+["Náuseas e vômitos (1º trimestre)",`<ul><li><b>Fazer:</b> até 8 refeições/dia, refeições em temperatura ambiente, picolé de frutas cítricas, gengibre, biscoito salgado ao levantar, vitamina B6.</li><li><b>Evitar:</b> alimentos gordurosos e temperos de odor forte.</li></ul>`],
+["Picamalácia",`<p>Ingestão persistente e compulsiva de substâncias não nutritivas. Causa multifatorial: emocional (ansiedade, estresse), nutricional (deficiência de ferro ou zinco) e ambiental (cultura, condição socioeconômica). Investigue anemia.</p>`],
+["Pirose (azia)",`<ul><li>Aumentar o número de refeições e reduzir o volume.</li><li>Mastigar bem; não ingerir líquidos junto às refeições.</li><li>Evitar grandes volumes imediatamente antes de deitar.</li></ul>`],
+["Constipação (a partir da 20ª semana)",`<ul><li><b>Priorizar:</b> água, exercício, vegetais crus, sementes, pães com fibras, ameixa seca, frutas com bagaço e casca.</li><li><b>Restringir:</b> banana, maçã e goiaba sem casca, farinhas refinadas, torradas e biscoito de água e sal.</li></ul>`]]},
+{id:"complicacoes",g:"Gestação",t:"Anemia, hipertensão e diabetes gestacional",
+s:"Doenças de alto risco materno-fetal que exigem intervenção imediata. A hipertensão é a segunda maior causa de mortalidade materna no mundo.",
+p:"Pré-eclâmpsia = hipertensão após a 20ª semana + proteinúria ≥300 mg/24 h. DMG: jejum 92–125 mg/dL; TOTG 75 g entre 24 e 28 semanas.",
+sec:[
+["Risco e pressão arterial",`<ul><li>Riscos: baixo peso ao nascer, menor suprimento de nutrientes e O2, restrição de crescimento e morte fetal.</li><li>PA normal &lt;120/80; pré-hipertensão 120–139 ou 80–89; estágio 1: 140–159 ou 90–99; estágio 2: ≥160 ou ≥100 mmHg. Confirmar em 2 ocasiões (intervalo de 4 h a 7 dias).</li></ul>`],
+["Classificação (ACOG, 2013)",`<div class=tw><table><tr><th>Condição<th>Início<th>Critério<th>Risco</tr><tr><td>Hipertensão crônica<td>Antes da gestação ou &lt;20 sem<td>Sem proteinúria<td>25% evoluem para pré-eclâmpsia</tr><tr><td>Hipertensão gestacional<td>Após 20 sem<td>Sem proteinúria<td>Diagnóstico temporário</tr><tr><td>Pré-eclâmpsia<td>Após 20 sem<td>Proteinúria ≥300 mg/24 h<td>Insuficiência placentária</tr><tr><td>Eclâmpsia<td>Após 20 sem<td>Convulsões tônico-clônicas<td>Extrema gravidade</tr><tr><td>PE sobreposta<td>Hipertensa crônica<td>Proteinúria nova ou agravada<td>Complicações severas</tr></table></div>`],
+["Anemia ferropriva e hiperêmese",`<ul><li><b>Anemia ferropriva:</b> Hb baixa com VCM/HCM reduzidos e ferritina baixa (diferente da hemodiluição fisiológica). Riscos: prematuridade, baixo peso ao nascer, fadiga materna. Conduta: fontes de ferro heme, vitamina C junto ao ferro não heme, evitar café, chá e cálcio nas refeições ricas em ferro, e suplementação.</li><li><b>Hiperêmese gravídica:</b> vômitos intensos e persistentes com perda de peso, desidratação e distúrbio hidroeletrolítico; exige avaliação médica e traz risco de deficiência de tiamina.</li></ul>`],
+["Diabetes mellitus gestacional (SBD, 2020)",`<ul><li>Definição: intolerância a carboidratos de gravidade variável que começa na gestação atual e não preenche critério de diabetes franco.</li><li><b>Pré-natal &lt;20 sem, glicemia de jejum:</b> &gt;126 = diabetes; 92–125 = DMG; &lt;92 = reavaliar entre 24 e 28 sem.</li><li><b>24–28 sem, TOTG 75 g:</b> DMG se ao menos um valor: jejum 92–125; 1ª hora &gt;180; 2ª hora 153–199 mg/dL.</li><li><b>Por que acontece:</b> lactogênio placentário e resistência à insulina.</li></ul>`]]},
+{id:"avaliacao-gestante",g:"Gestação",t:"Avaliação nutricional da gestante",
+s:"O diagnóstico nutricional da gestante parte da idade gestacional, do IMC pré-gestacional e do ganho de peso acompanhado na Caderneta da Gestante, e só fecha com a análise de todos os aspectos em conjunto.",
+p:"Idade gestacional = dias entre a DUM e a consulta ÷ 7. Use sempre o peso ANTES de engravidar para o IMC. Ganho recomendado até 40 sem: baixo peso 9,7–12,2 kg; eutrofia 8–12; sobrepeso 7–9; obesidade 5–7,2. Na gestação não se deve perder peso.",
+sec:[
+["Idade gestacional pela DUM",`<ul><li><b>Regra:</b> contar os dias entre a DUM (data da última menstruação) e a data da consulta e dividir por 7. O resultado são as semanas.</li><li><b>Exemplo do slide:</b> DUM em 14 de março e consulta em 29 de maio. O slide soma meses fechados de 30 dias (30 + 30 + 30 + 15 = 105 dias), e 105 ÷ 7 = 15 semanas. (A calculadora do site conta os dias reais do calendário, então pode dar um valor um pouco diferente.)</li><li><b>Dia exato desconhecido:</b> se a menstruação foi no <b>início</b> do mês, considerar dia 5; no <b>meio</b>, dia 15; no <b>final</b>, dia 25. Depois é só repetir a conta dividindo por 7.</li></ul>`],
+["IMC pré-gestacional e curva de ganho",`<ul><li>IMC = peso pré-gestacional (kg) ÷ altura² (m). Atenção: usa-se o peso <b>antes</b> de engravidar, tanto para o IMC de base quanto para o ganho acumulado.</li><li>Classificação: &lt;18,5 baixo peso; 18,5 a 24,9 eutrofia; 25 a 29,9 sobrepeso; ≥30 obesidade. Cada classe tem seu gráfico na Caderneta da Gestante.</li><li>Fluxo: calcular o IMC pré-gestacional, calcular o ganho (peso atual − peso pré-gestacional) e acompanhar no gráfico específico.</li><li>Pesagem: com o mínimo de roupa, descalça, em pé, no centro da balança, pés juntos e braços ao longo do corpo.</li></ul>`],
+["Ganho de peso cumulativo (kg) por trimestre",`<div class=tw><table><tr><th>IMC pré-gestacional<th>Até 13 sem (1º tri)<th>Até 27 sem (2º tri)<th>Até 40 sem (3º tri)</tr><tr><td>Baixo peso (&lt;18,5)<td>0,2 a 1,2<td>5,6 a 7,2<td>9,7 a 12,2</tr><tr><td>Eutrofia (18,5–24,9)<td>−1,8 a 0,7<td>3,1 a 6,3<td>8,0 a 12,0</tr><tr><td>Sobrepeso (25–29,9)<td>−1,6 a −0,05<td>2,3 a 3,7<td>7,0 a 9,0</tr><tr><td>Obesidade (≥30)<td>−1,6 a −0,05<td>1,1 a 2,7<td>5,0 a 7,2</tr></table></div><p><b>Por que importa:</b> quem começa com baixo peso precisa ganhar mais; quem começa com sobrepeso ou obesidade, menos. Mesmo assim, ninguém é orientada a perder peso na gestação.</p>`],
+["Para onde vão os 12 kg (gestante eutrófica)",`<div class=tw><table><tr><th>Componente<th>Peso aproximado</tr><tr><td>Bebê (feto)<td>3 kg</tr><tr><td>Tecido adiposo (reserva energética)<td>2 kg</tr><tr><td>Sangue (aumento de 50% do volume)<td>1,7 kg</tr><tr><td>Útero em expansão<td>1,5 kg</tr><tr><td>Líquido extracelular<td>1 kg</tr><tr><td>Líquido amniótico<td>1 kg</tr><tr><td>Placenta<td>1 kg</tr><tr><td>Mamas<td>0,8 kg</tr><tr><td><b>Total estimado<td><b>cerca de 12 kg</tr></table></div>`],
+["Matriz de condutas por diagnóstico",`<div class=tw><table><tr><th>Diagnóstico<th>O que investigar<th>Conduta</tr><tr><td>Baixo peso<td>História alimentar, hiperêmese gravídica, infecções, parasitoses, anemias e doenças debilitantes<td>Orientação nutricional para promover peso adequado e hábitos saudáveis</tr><tr><td>Adequado (eutrofia)<td>Nada específico<td>Seguir o calendário habitual, explicar a adequação do peso e orientar manutenção de hábitos saudáveis</tr><tr><td>Sobrepeso e obesidade<td>Obesidade pré-gestacional, edema, polidrâmnio, macrossomia, gravidez múltipla e doenças associadas (diabetes, pré-eclâmpsia)<td>Promover hábitos saudáveis. <b>Atenção: na gestação não se deve perder peso.</b></tr></table></div>`]]},
+{id:"energia-gestante",g:"Gestação",t:"Energia e macronutrientes da gestante (cálculos)",
+s:"A energia é calculada a partir do estado pré-gestacional e só ganha acréscimo relevante a partir do 2º trimestre. Há três caminhos nos slides: RDA (TMB × FA + 300 kcal), DRI (EER + 8 kcal × semanas + 180) e as Diretrizes 2023 por nível de atividade.",
+p:"RDA: acrescentar 300 kcal ao GET pré-gestacional a partir do 2º tri. DRI: 1º tri = EER pré-gestacional; 2º e 3º tri = EER + (8 × IG em semanas) + 180. Diretrizes 2023 somam a deposição de energia: baixo peso +300, normal +200, sobrepeso +150, obesidade −50 kcal/dia. Proteína 10–15% do VET; água 3 L/dia.",
+sec:[
+["Por que adequar a energia",`<ul><li>Constituir reserva energética para a lactação e promover ganho de peso gestacional adequado.</li><li>Manter o peso materno e atender às demandas metabólicas aumentadas.</li><li>Garantir o desenvolvimento fetal, da placenta e dos tecidos maternos.</li></ul>`],
+["Método RDA: GET = TMB × FA",`<div class=tw><table><tr><th>Idade<th>TMB (kcal)</tr><tr><td>10 a 18 anos<td>12,2 × P (kg) + 746</tr><tr><td>18 a 30 anos<td>14,7 × P (kg) + 496</tr><tr><td>30 a 60 anos<td>8,7 × P (kg) + 829</tr></table></div><ul><li><b>Fator de atividade (FA):</b> leve 1,56; moderada 1,64; intensa 1,82.</li><li><b>Regra de ouro da RDA:</b> somar <b>+300 kcal</b> ao GET pré-gestacional a partir do 2º trimestre.</li></ul>`],
+["Método DRI: linha do tempo energética",`<ul><li><b>Base pré-gestacional (mulheres &gt;19 anos):</b> EER = 354 − (6,91 × idade) + AF × (9,36 × peso [kg] + 726 × altura [m]).</li><li><b>Meninas 9 a 18 anos:</b> EER = 135,3 − (30,8 × idade) + AF × (10,0 × peso [kg] + 934 × altura [m]) + 25 kcal.</li><li><b>1º trimestre:</b> EER pré-gestacional + 0 + 0 (sem acréscimo).</li><li><b>2º trimestre (a partir da 13ª semana):</b> EER pré-gestacional + (8 kcal × IG em semanas) + 180.</li><li><b>3º trimestre (a partir da 28ª semana):</b> mesma fórmula do 2º trimestre: EER + (8 × IG) + 180.</li><li>O EER-base usa peso, altura e nível de atividade física do período pré-gestacional.</li></ul>`],
+["Diretrizes 2023: EER do 2º e 3º trimestres",`<div class=tw><table><tr><th>Nível de atividade (PAL)<th>Equação (kcal/dia; idade em anos, altura em cm, peso em kg, gestação em semanas)</tr><tr><td>Inativo<td>1.131,20 − (2,04 × idade) + (0,34 × altura) + (12,15 × peso) + (9,16 × gestação) + deposição de energia</tr><tr><td>Baixo ativo<td>693,35 − (2,04 × idade) + (5,73 × altura) + (10,20 × peso) + (9,16 × gestação) + deposição de energia</tr><tr><td>Ativo<td>−223,84 − (2,04 × idade) + (13,23 × altura) + (8,15 × peso) + (9,16 × gestação) + deposição de energia</tr><tr><td>Muito ativo<td>−779,72 − (2,04 × idade) + (18,45 × altura) + (8,73 × peso) + (9,16 × gestação) + deposição de energia</tr></table></div><div class=tw><table><tr><th>Estado nutricional pré-gestacional<th>Deposição de energia</tr><tr><td>Baixo peso<td>+300 kcal/dia</tr><tr><td>Peso normal<td>+200 kcal/dia</tr><tr><td>Sobrepeso<td>+150 kcal/dia</tr><tr><td>Obesidade<td>−50 kcal/dia</tr></table></div><p><b>Por que importa:</b> a deposição de energia é o que diferencia o plano: quem tem menos reserva precisa depositar mais, e na obesidade o acréscimo é negativo (mas sem perda de peso).</p>`],
+["Macronutrientes e hidratação",`<ul><li><b>Proteínas:</b> 10 a 15% do VET; recomendação-base de 0,91 g/kg/dia. Armazenamento total de cerca de 925 g (60% feto e placenta, 40% tecidos maternos). Adicional: OMS +6 g/dia ou RDA +10 g/dia.</li><li><b>Lipídios:</b> 15 a 30% do VET; evitar ácidos graxos saturados e trans.</li><li><b>Carboidratos:</b> 55 a 75% do VET; fibras ≥ 25 g/dia; açúcar de adição &lt; 10% do VET.</li><li><b>Água:</b> 3 litros por dia.</li></ul>`],
+["Exemplo resolvido (gestante de 24 semanas)",`<ul><li><b>Dados:</b> 28 anos, 24 semanas (2º tri), peso pré-gestacional 60 kg, peso atual 66 kg, 1,65 m (165 cm), baixo ativa, IMC pré 22,0 (peso normal, deposição +200).</li><li><b>EER</b> = 693,35 − (2,04 × 28) + (5,73 × 165) + (10,20 × 66) + (9,16 × 24) + 200 = <b>≈ 2.675 kcal/dia</b> (2.674,72).</li><li><b>Carboidratos (55%):</b> 1.471,25 kcal ÷ 4 = 367,8 g.</li><li><b>Proteínas (1,1 g/kg × 66 kg):</b> 72,6 g = 290,4 kcal = 10,9% do VET.</li><li><b>Lipídios (o que sobra):</b> 100% − (10,9% + 55%) = 34,1% = 912,17 kcal ÷ 9 = 101,35 g.</li></ul>`],
+["Distribuição por refeição (6 refeições)",`<div class=tw><table><tr><th>Refeição<th>% do VET<th>kcal<th>CHO (g)<th>PTN (g)<th>LIP (g)</tr><tr><td>Café da manhã<td>25%<td>668,7<td>92,0<td>18,2<td>25,4</tr><tr><td>Lanche da manhã<td>5%<td>133,7<td>18,4<td>3,6<td>5,1</tr><tr><td>Almoço<td>35%<td>936,1<td>128,7<td>25,4<td>35,5</tr><tr><td>Lanche da tarde<td>5%<td>133,7<td>18,4<td>3,6<td>5,1</tr><tr><td>Jantar<td>25%<td>668,7<td>92,0<td>18,2<td>25,4</tr><tr><td>Lanche da noite<td>5%<td>133,7<td>18,4<td>3,6<td>5,1</tr></table></div><p>Regra de três: gramas do dia × percentual da refeição (ex.: almoço = 35% de 367,8 g de CHO = 128,7 g). Depois confere-se a adequação do cardápio (meta × proposto), aceitando pequenas variações em torno de 100%.</p>`]]},
+{id:"trimestres-resumo",g:"Gestação",t:"Características por trimestre (resumo)",
+s:"Visão lado a lado dos três trimestres: crescimento fetal, energia, ganho de peso, sintomas, exames e foco nutricional.",
+p:"1º tri: hiperplasia, sem acréscimo de energia, náuseas, folato. 2º tri: hiperplasia + hipertrofia, +energia, constipação a partir da 20ª sem, TOTG 24–28 sem. 3º tri: hipertrofia máxima, marco das 28 sem, repetir sífilis e HIV.",
+sec:[
+["Quadro comparativo",`<div class=tw><table><tr><th><th>1º trimestre<th>2º trimestre<th>3º trimestre</tr><tr><td>Crescimento fetal<td>Hiperplasia, lenta (12ª sem ≈ 300 g)<td>Hiperplasia + hipertrofia, acelerada (27ª sem ≈ 1000 g)<td>Hipertrofia, máxima (38ª sem ≈ 3000 g)</tr><tr><td>Energia (DRI)<td>EER pré-gestacional, sem acréscimo<td>EER + (8 × IG) + 180 (RDA: +300 kcal)<td>Mesma fórmula do 2º tri</tr><tr><td>Ganho de peso<td>Pequeno; pode haver perda leve (até −3 kg) ou ganho de até 2 kg<td>Ganho progressivo<td>Maior ganho; estimula a massa muscular fetal</tr><tr><td>Sintomas<td>Náuseas, vômitos, olfato aumentado, picamalácia<td>Constipação (a partir da 20ª sem)<td>Pirose, respiração curta</tr><tr><td>Foco nutricional<td>Folato (tubo neural), fracionamento<td>Ferro 27 mg, cálcio, fibras e água<td>Marco das 28 sem; ferro, DHA, controle do ganho</tr><tr><td>Exames<td>Hemograma, ABO/Rh, Coombs, glicemia de jejum, sífilis, HIV, hepatites, toxoplasmose, EAS e urocultura<td>TOTG 75 g (24–28 sem), repetir toxoplasmose em suscetíveis, Coombs em Rh negativo<td>Hemograma, repetir sífilis e HIV, EAS/urocultura, cultura para estreptococo B (35–37 sem)</tr></table></div>`]]},
+{id:"lactacao",g:"Lactação e aleitamento",t:"Anatomia e fisiologia da lactação",
+s:"O leite é produzido nos alvéolos, transportado pelos ductos e seios lactíferos até o mamilo, sob controle da prolactina e da ocitocina.",
+p:"Estrogênio = ductos; progesterona = alvéolos; prolactina = síntese; ocitocina = ejeção. Apojadura: 1 a 4 dias após o parto, com queda de progesterona e estrogênio.",
+sec:[
+["Estrutura e desenvolvimento da mama",`<ul><li>Lóbulos (unidades produtoras), ductos de leite, mamilo e aréola; o tecido mamário aumenta em média 145 mL.</li><li>Glândulas de Montgomery: proteção mecânica, imunidade local e sinalização olfativa mãe-filho.</li><li>Estágios: embriogênese, puberdade, gestação, lactação e involução.</li></ul>`],
+["Fases da lactogênese",`<div class=tw><table><tr><th>Fase<th>Quando<th>O que acontece</tr><tr><td>I: preparação<td>A partir do 2º trimestre<td>Ductos (estrogênio, GH) e alvéolos (progesterona, prolactina, lactogênio). Progesterona e estrogênio altos bloqueiam a secreção.</tr><tr><td>II: apojadura<td>Fim do trabalho de parto até 1–4 dias<td>A expulsão da placenta derruba progesterona e estrogênio; prolactina e ocitocina sobem.</tr><tr><td>III: galactopoiese<td>Pós-parto contínuo<td>Oferta e demanda: sucção estimula prolactina; leite não retirado reduz a produção.</tr></table></div>`],
+["Reflexos e fator inibidor",`<ul><li><b>Prolactina:</b> produz leite para a próxima mamada; pico nas 2 h após o parto e à noite (mamada noturna ajuda).</li><li><b>Ocitocina:</b> contrai células ao redor dos alvéolos (ejeção) e o útero (menos hemorragia). Sinais: cólica uterina, sede súbita, leite escorrendo. Ajudam: confiança, tocar e olhar o bebê. Dificultam: estresse, dor, ansiedade, vergonha, nicotina e álcool.</li><li><b>Inibidor da lactação:</b> mama cheia aumenta o inibidor e reduz a produção; esvaziar aumenta.</li></ul>`]]},
+{id:"leite",g:"Lactação e aleitamento",t:"Composição do leite materno",
+s:"O leite humano é uma matriz viva: muda entre mulheres, ao longo da lactação e do dia, e resiste bem ao estado nutricional materno (exceto na subnutrição grave).",
+p:"Maduro: 71 kcal/100 mL, lactose 7,3 g, soro:caseína 60:40. Colostro é rico em IgA, lactoferrina e vitamina A. Vitamina D é a exceção clínica.",
+sec:[
+["Estágios",`<ul><li><b>Colostro</b> (até 7 dias): viscoso, alta proteína (foco imune), pouca lactose e gordura, 58–67 kcal/100 mL (varia conforme a fonte); rico em IgA, lactoferrina, vitaminas A e E, sódio, potássio e cloro.</li><li><b>Transição:</b> 7 a 14 dias.</li><li><b>Maduro:</b> após 14–15 dias; 71 kcal/100 mL; proteína 1,2–1,5 g/dL; lactose 7 g/dL; lipídios 3,5 g/dL (97% triglicerídeos).</li></ul>`],
+["Colostro x maduro x leite de vaca",`<div class=tw><table><tr><th><th>Colostro<th>Maduro<th>Vaca</tr><tr><td>Energia (kcal)<td>67<td>71<td>68</tr><tr><td>Lactose (g)<td>5,3<td>7,3<td>4,9</tr><tr><td>Proteínas (g)<td>2,3<td>0,9<td>3,5</tr><tr><td>Soro / caseína<td>90 / 10<td>60 / 40<td>18 / 82</tr><tr><td>α-lactoalbumina (mg)<td>218<td>161<td>0</tr><tr><td>Vitamina A (µg RE)<td>89<td>47<td>29,5</tr><tr><td>Vitamina B12 (µg)<td>20,0<td>2,6<td>0,4</tr><tr><td>Sódio (mg)<td>48<td>15<td>51,5</tr></table></div><p><b>Por que importa:</b> soro é de fácil digestão e a alta lactose apoia o cérebro; a caseína do leite de vaca forma coalho mais denso.</p>`],
+["Ferro e vitaminas",`<p>Pouco ferro (0,4 µg), mas altíssima biodisponibilidade: suficiente sem sobrecarregar o metabolismo. Vitaminas hidrossolúveis dependem da dieta materna; lipossolúveis são mais altas no colostro. Todas as classes de imunoglobulinas estão presentes, com domínio da IgA. O leite tem cerca de 45 tipos de fatores bioativos.</p>`],
+["Benefícios",`<ul><li><b>Lactente:</b> menos diarreia e infecções respiratórias, previne anemia ferropriva, reduz alergias, ajuda a cavidade bucal e reduz DCNT (diabetes 1 e 2, obesidade, hipercolesterolemia, leucemia).</li><li><b>Nutriz:</b> menos hemorragia pós-parto, retorno mais rápido ao peso, efeito contraceptivo em condições específicas, menos câncer de mama e depressão pós-parto.</li></ul>`]]},
+{id:"aleitamento",g:"Lactação e aleitamento",t:"Recomendações, tipos e alimentação da nutriz",
+s:"O aleitamento materno é exclusivo até os 6 meses e continua, com alimentos complementares, até os 2 anos ou mais.",
+p:"AME = só leite materno (sem água, chás ou outros líquidos). Predominante = leite + água/chás. A nutriz não precisa de dieta especial: variada, boa hidratação, sem álcool e tabaco.",
+sec:[
+["Tipos de aleitamento",`<div class=tw><table><tr><th>Tipo<th>Definição</tr><tr><td>Exclusivo<td>Somente leite materno (direto ou ordenhado), sem outros líquidos ou sólidos</tr><tr><td>Predominante<td>Leite materno + água, chás ou sucos</tr><tr><td>Complementado<td>Leite materno + alimentos sólidos ou semissólidos</tr><tr><td>Misto<td>Leite materno + outros leites</tr></table></div><ul><li>Livre demanda: sem horários fixos; oferecer sempre que o bebê quiser.</li></ul>`],
+["Alimentação da nutriz",`<ul><li>Dieta variada e equilibrada, com aumento moderado de energia e de líquidos (beber conforme a sede).</li><li>Não há alimentos proibidos: restrições só se o bebê apresentar reação comprovada.</li><li>Evitar álcool e tabaco; cafeína com moderação; atenção a medicamentos.</li><li>Manter DHA (200 mg/dia no Brasil) e boa ingestão de vitaminas hidrossolúveis, que dependem da dieta materna.</li><li>Evitar dietas restritivas; o leite se mantém adequado, exceto na desnutrição grave.</li></ul>`]]},
+{id:"manejo",g:"Lactação e aleitamento",t:"Manejo: pega, posição e pouco leite",
+s:"O sucesso da amamentação começa em pega correta, livre demanda e esvaziamento das mamas. Ao menor sinal de problema, corrija a mecânica antes da infecção.",
+p:"Pouco ganho de peso: <20–30 g/dia (termo) ou 12–15 g/dia (pré-termo); perda >10% em 10 dias. Urina <6 vezes/dia e concentrada.",
+sec:[
+["Pega e posição",`<ul><li><b>Pega correta:</b> boca bem aberta abocanha a maior parte da aréola; língua sobre a gengiva inferior; queixo encostado na mama; ciclo sucção–deglutição–respiração.</li><li><b>Posição:</b> corpo do bebê de frente e junto ao da mãe; cabeça e coluna alinhadas; a mãe deve estar relaxada e confortável.</li><li>Só oferecer o 2º peito depois que o bebê soltar o 1º; não retirar o bebê que ainda suga.</li></ul>`],
+["Queixa de pouco leite",`<div class=tw><table><tr><th>Sinais confiáveis<th>Sinais possíveis (não confiáveis)</tr><tr><td>Pouco ganho de peso; urina pouca, concentrada, amarela e forte (&lt;6×/dia)<td>Bebê chora muito, mama muito ou por muito tempo, recusa o peito, fezes verdes ou duras; mães: mama não cresceu, leite “não desceu”</tr></table></div><ul><li><b>Conduta:</b> construir confiança, corrigir pega/posição, reforçar livre demanda, oferecer leite posterior, retirar bicos artificiais, acordar o bebê a cada 3 h, avaliar necessidade de complemento (copinho, translactação/relactação) e reavaliar semanalmente.</li><li><b>Mamadeira e chupeta:</b> confundem o aprendizado da sucção, aumentam risco de desmame e infecções.</li></ul>`]]},
+{id:"intercorrencias",g:"Lactação e aleitamento",t:"Intercorrências e situações especiais",
+s:"A maioria das intercorrências nasce de pega inadequada e esvaziamento insuficiente da mama; a conduta costuma ser corrigir a técnica e manter o esvaziamento.",
+p:"Ingurgitamento: ordenha e mamadas frequentes. Fissura: corrigir a pega. Mastite: esvaziar a mama, não desmamar. Contraindicação clássica: HIV e HTLV-1/2 na mãe; galactosemia no bebê.",
+sec:[
+["Principais intercorrências",`<div class=tw><table><tr><th>Problema<th>Causa habitual<th>Conduta</tr><tr><td>Ingurgitamento<td>Apojadura com esvaziamento insuficiente<td>Ordenha manual para amolecer a aréola, mamadas frequentes, compressas frias para alívio</tr><tr><td>Fissura<td>Pega e posição inadequadas<td>Corrigir pega; começar pela mama menos dolorida; passar o próprio leite no mamilo</tr><tr><td>Ducto obstruído<td>Esvaziamento incompleto<td>Massagem suave, mamadas frequentes, variar posições</tr><tr><td>Mastite<td>Estase láctea, com ou sem infecção<td>Manter o esvaziamento, repouso, analgesia e avaliação médica (antibiótico se indicado)</tr><tr><td>Candidíase<td>Fungo no mamilo e na boca do bebê<td>Tratar mãe e bebê</tr></table></div>`],
+["Contraindicações e situações especiais",`<ul><li><b>Contraindicam (Brasil):</b> mãe com HIV ou HTLV-1/2; bebê com galactosemia; uso de drogas ilícitas; quimioterapia/radioterapia e alguns medicamentos (avaliar caso a caso).</li><li><b>Temporárias:</b> lesão herpética na mama (não amamentar nessa mama); varicela em fase de transmissão; tuberculose bacilífera sem tratamento.</li><li><b>Não contraindicam:</b> hepatite B (bebê vacinado e com imunoglobulina), diabetes materno, resfriados e a maioria das infecções comuns.</li><li><b>Prematuros e gemelares:</b> o leite da própria mãe é prioritário; apoiar ordenha e sucção precoce.</li></ul>`]]},
+{id:"nutriz-calculo",g:"Lactação e aleitamento",t:"Energia e nutrientes da nutriz (cálculos)",
+s:"Produzir leite custa energia. A nutriz recebe um acréscimo calórico (maior nos primeiros 6 meses), mobiliza parte da reserva de gordura e deve manter dieta variada, sem passar de um piso de segurança de 1.800 kcal/dia.",
+p:"Custo do leite: 540 kcal/dia (0–6 m) e 380 kcal/dia (7–12 m). Acréscimo: IOM +500/+400 kcal; FAO +675/+460 kcal. Reserva materna: −170 kcal só no 1º semestre. Proteína +19 g (1º sem) e +12,5 g (2º sem). Nunca menos de 1.800 kcal/dia.",
+sec:[
+["Custo energético e perda de peso fisiológica",`<ul><li><b>Custo exclusivo da produção do leite:</b> 540 kcal/dia de 0 a 6 meses e 380 kcal/dia de 7 a 12 meses.</li><li>Na amamentação exclusiva (0–6 meses) a mulher mobiliza cerca de <b>140 a 170 kcal/dia</b> das reservas de gordura.</li><li>Esse déficit natural entre custo e reserva explica a perda fisiológica de cerca de <b>0,8 kg/mês</b>, que exige compensação dietética equilibrada. A perda é naturalmente maior nos 3 primeiros meses.</li><li>Quem está com baixo peso (IMC &lt;18,5): perda de peso não é recomendada. Eutrofia: manter dentro da faixa de eutrofia.</li></ul>`],
+["Como calcular o VET da nutriz",`<ul><li><b>Metodologia FAO/ONU:</b> VET = (TMB × NAF) + adicional da lactação − energia para perda de peso.<br>TMB 18–30 anos = 14,818 × P + 486,6; TMB 30–60 anos = 8,126 × P + 845,6.<br>NAF: sedentário 1,53; moderado 1,76; vigoroso 2,25.</li><li><b>Metodologia DRI (IOM 2002/2005):</b> EER da nutriz = EER pré-gestacional + necessidade para produção − energia para perda de peso.<br>EER 19–50 anos = 354 − (6,91 × idade) + NAF × (9,36 × P + 726 × altura em m).<br>NAF: sedentário 1,0; moderado 1,27; vigoroso 1,45.</li><li><b>Regra de ouro:</b> evitar, em qualquer hipótese, consumo inferior a <b>1.800 kcal/dia</b>.</li></ul>`],
+["1º semestre x 2º semestre pós-parto",`<div class=tw><table><tr><th><th>1º semestre<th>2º semestre</tr><tr><td>Acréscimo calórico (IOM)<td>+500 kcal<td>+400 kcal</tr><tr><td>Acréscimo calórico (FAO)<td>+675 kcal<td>+460 kcal</tr><tr><td>Uso da reserva materna<td>−170 kcal<td>0 (sem mobilização exigida)</tr><tr><td>Adicional de proteína<td>+19,0 g/dia<td>+12,5 g/dia</tr></table></div><p>A demanda de energia e proteína é mais aguda nos primeiros 6 meses de amamentação exclusiva.</p>`],
+["Macronutrientes",`<ul><li><b>Proteínas:</b> 1,1 g/kg/dia para adultas, usando o peso desejável, somando o acréscimo do semestre (+19 g no 1º e +12,5 g no 2º). Os valores IOM/RDA 2002 sugerem base de 1,05 g/kg + 21,2 g/dia.</li><li><b>Carboidratos:</b> energia rápida para a produção constante de leite; os slides indicam faixa de 160 a 210 g/dia.</li></ul>`],
+["Micronutrientes (demanda materna)",`<div class=tw><table><tr><th>Nutriente<th>Adulta<th>&lt; 18 anos</tr><tr><td>Vitamina A<td>1,3 g/dia (valor como no slide)<td>1,2 g/dia</tr><tr><td>Vitamina C<td>120 mg/dia<td>115 mg/dia</tr><tr><td>Ferro<td>9 mg/dia<td>10 mg/dia</tr><tr><td>Cálcio<td>1,0 g/dia<td>1,3 g/dia</tr><tr><td>Vitamina D<td colspan=2>5 µg/dia (depende de luz solar)</tr></table></div><p><b>Vitamina K:</b> todo recém-nascido amamentado deve receber 1 mg de vitamina K por via intramuscular nas primeiras 6 horas de vida.</p>`],
+["Qualidade da dieta e estilo de vida",`<ul><li><b>Dieta variada</b>, com todos os grupos alimentares, respeitando condições socioeconômicas e histórico cultural. Não há evidência suficiente para restringir alimentos maternos com o objetivo de prevenir alergia no lactente.</li><li><b>Água:</b> meta citada de 3,8 L/dia, guiada pela sede.</li><li><b>Cafeína:</b> limite de até 300 mg/dia (cerca de 2 xícaras); em excesso pode reduzir o ferro do leite.</li><li><b>Álcool:</b> restrição severa (&lt; 0,5 g/kg); pode prejudicar o reflexo de ejeção. Se houver consumo, aguardar no mínimo 2 h para amamentar.</li><li><b>Ômega-3:</b> peixes 3× por semana; essencial para o SNC do lactente.</li><li><b>Atividade física orientada:</b> segura, ajuda na perda de peso pós-parto sem comprometer volume nem qualidade do leite.</li><li><b>Tabagismo:</b> desencorajar; pode reduzir o volume de leite e é tóxico para mãe e lactente.</li></ul>`],
+["Anamnese da nutriz",`<ul><li>Saúde intestinal (importante para absorção e conforto materno).</li><li>Histórico médico: doenças crônicas que alterem a demanda ou contraindiquem condutas.</li><li>Sinais físicos de deficiências nutricionais prévias ou decorrentes do parto.</li></ul>`]]},
+{id:"manejo-guia",g:"Lactação e aleitamento",t:"Guia clínico: pega, intercorrências e mastite",
+s:"A conduta segue a lógica: pega correta, livre demanda, esvaziamento da mama e reavaliação. Os problemas mamários se diferenciam por sinal principal, causa e foco do manejo.",
+p:"Ingurgitamento: mama globosa e brilhante; esvaziar. Trauma mamilar: pega incorreta; corrigir a pega. Ducto obstruído: caroço localizado ou ponto branco; desobstruir. Mastite: febre e calafrios; manter esvaziamento e reavaliar.",
+sec:[
+["Linha do tempo inicial",`<ul><li><b>Sala de parto (imediato):</b> amamentar logo após o nascimento; a sucção precoce estimula a descida do leite e fortalece o vínculo.</li><li><b>Apojadura (2 a 4 dias):</b> a produção se estabelece de forma plena; orientar esvaziamento adequado. É aqui que começam os riscos de trauma mamilar e problemas de pega.</li></ul>`],
+["Pega e posicionamento",`<ul><li><b>Pega:</b> boca bem aberta, lábio inferior evertido (virado para fora), deglutição lenta e profunda.</li><li><b>Posição:</b> mãe sentada ou em decúbito lateral; bebê com o corpo todo encostado e de frente para a mãe (barriga com barriga), abordagem de baixo para cima, rosto próximo à mama.</li></ul>`],
+["Manejo preventivo (ciclo após cada mamada)",`<ul><li>1. Mamada em livre demanda; 2. massagem; 3. avaliação (as mamas ainda estão muito cheias?); 4. ordenha de alívio se necessário.</li><li><b>Fissuras iniciais:</b> iniciar a mamada pela mama menos ferida. <b>Rachaduras:</b> usar o próprio leite como cicatrizante natural.</li><li><b>Alerta:</b> febre alta, calafrios e vermelhidão sugerem mastite e exigem reavaliação.</li></ul>`],
+["Matriz de diagnóstico diferencial",`<div class=tw><table><tr><th><th>Ingurgitamento<th>Trauma mamilar<th>Bloqueio ductal</tr><tr><td>Sinal principal<td>Inchaço global, mamilo achatado, pele brilhante<td>Dor intensa, fissura na aréola/mamilo<td>Caroço sensível e localizado; ponto branco no mamilo</tr><tr><td>Causa<td>Retenção de leite e excesso de vascularização<td>Pega incorreta ou posicionamento inadequado<td>Drenagem inadequada de um ducto</tr><tr><td>Foco do manejo<td>Massagem e esvaziamento total<td>Correção da pega e cicatrização<td>Desobstrução mecânica (sucção/ordenha)</tr></table></div>`],
+["Ingurgitamento (leite empedrado)",`<ul><li><b>Causas:</b> início tardio da amamentação, mamadas infrequentes, restrição da duração, sucção ineficaz, pega incorreta.</li><li><b>Tríade fisiológica:</b> aumento da vascularização, retenção de leite e inchaço por edema.</li><li><b>Clínica:</b> pele brilhante, inchaço, vermelhidão, mamilos achatados, leite que não flui com facilidade, possível febre.</li></ul>`],
+["Trauma mamilar e ducto obstruído",`<ul><li>Desconforto leve no início é normal. Mamilos muito doloridos e machucados configuram trauma e exigem intervenção.</li><li><b>Gatilho:</b> tipo de mamilo e má posição de mãe e filho. Pega incorreta causa dor, depois fissura; pode evoluir para ingurgitamento e mastite.</li><li><b>Conduta:</b> corrigir a pega, começar pela mama menos afetada e usar o leite para cicatrização.</li><li><b>Ducto obstruído:</b> bloqueio dos ductos lactíferos. Fatores: mamadas infrequentes, sutiãs apertados, sucção ineficaz e cremes desnecessários nos mamilos. Sinais: caroços sensíveis, dor, calor e vermelhidão localizada, ponto branco no mamilo.</li></ul>`],
+["Mastite",`<ul><li>Inflamação em uma ou ambas as mamas que pode evoluir para infecção bacteriana.</li><li><b>Sinais locais:</b> mama inchada, vermelha, quente e dolorosa à palpação.</li><li><b>Causas principais:</b> leite empedrado negligenciado, esvaziamento incompleto, traumas mamilares, infecções prévias.</li><li><b>Manejo:</b> esvaziamento constante (livre demanda ou ordenha manual), repouso, hidratação/alimentação adequada, sutiã adequado (reforçado, sem compressão) e avaliação médica.</li></ul>`],
+["Candidíase mamária (complemento)",`<ul><li><i>Conteúdo complementar: o slide só cita candidíase de forma resumida (tratar mãe e bebê).</i></li><li><b>Causa:</b> fungo (Candida) no mamilo e na boca do bebê.</li><li><b>Sinais clássicos:</b> dor em queimação ou fisgada durante e após a mamada, mamilo rosado e brilhante ou descamativo; no bebê, placas esbranquiçadas na boca (sapinho).</li><li><b>Conduta:</b> tratar mãe e bebê ao mesmo tempo, com antifúngico prescrito por profissional; higiene de bicos, chupetas e peças que encostam na mama. A amamentação, em geral, é mantida.</li></ul>`]]},
+{id:"relactacao",g:"Lactação e aleitamento",t:"Relactação e lactação adotiva",
+s:"Relactação é restabelecer a produção de leite depois de uma interrupção; lactação adotiva é induzir a produção em mulher que adotou um bebê. Ambas dependem de estímulo frequente da mama.",
+p:"Fluxo consistente em 12 a 14 dias; produção estabelecida na 3ª a 4ª semana. Fatores de sucesso: bebê mais novo, menor tempo de interrupção, alta motivação, rede de apoio e paciência.",
+sec:[
+["Definições e fatores de sucesso",`<ul><li><b>Relactação:</b> reestabelecimento da produção de leite após suspensão da amamentação.</li><li><b>Lactação adotiva:</b> indução da produção para mulheres que adotaram um bebê.</li><li><b>Curva de ativação:</b> início do estímulo; fluxo consistente em 12 a 14 dias; produção estabelecida na 3ª a 4ª semana.</li><li><b>Degraus do sucesso:</b> menor idade do bebê, menor tempo de interrupção, alta motivação da mãe, rede de apoio e paciência.</li></ul>`],
+["Dois métodos",`<div class=tw><table><tr><th>Método 1: copo/colher<th>Método 2: sonda ou relactador</tr><tr><td>Permitir sucção seca (estímulo) por 5 a 10 minutos e, logo em seguida, complementar com leite humano ordenhado no copinho ou colher. Estratégia inicial mais comum para evitar confusão de bicos.<td>Usar seringa ou frasco estéril com o leite, conectar uma sonda de polietileno fina e estéril, fixar a ponta junto ao mamilo. O bebê suga o seio (estimulando a produção) e recebe o leite do frasco ao mesmo tempo.</tr></table></div>`]]},
+{id:"infeccoes-lactacao",g:"Lactação e aleitamento",t:"Infecções e amamentação (resumo)",
+s:"Poucas infecções contraindicam a amamentação. A decisão depende do agente, do momento e do risco de transmissão pelo leite.",
+p:"Contraindicações absolutas: HIV materno (e HTLV-1/2 no Brasil), galactosemia do lactente, quimio/radioterapia ativas e fármacos incompatíveis. Mastite e candidíase não contraindicam: manter esvaziamento e tratar.",
+sec:[
+["Contraindicações absolutas (slide)",`<ul><li><b>Galactosemia do lactente</b> (incapacidade de metabolizar lactose/galactose).</li><li><b>Infecção materna pelo HIV</b> (risco documentado de transmissão pelo leite).</li><li><b>Tratamento oncológico materno</b> com quimioterapia e radioterapia ativas.</li><li><b>Fármacos incompatíveis</b> (drogas ou medicamentos estritamente contraindicados na lactação).</li></ul>`],
+["Quadro rápido",`<div class=tw><table><tr><th>Situação<th>Amamentação</tr><tr><td>Mastite<td>Manter (esvaziar a mama), repouso, analgesia e avaliação médica</tr><tr><td>Candidíase<td>Manter; tratar mãe e bebê</tr><tr><td>HIV / HTLV-1/2<td>Contraindicada no Brasil</tr><tr><td>Hepatite B<td>Permitida se o bebê recebeu vacina e imunoglobulina</tr><tr><td>Lesão herpética na mama<td>Não amamentar naquela mama enquanto houver lesão</tr><tr><td>Varicela em fase de transmissão; tuberculose bacilífera sem tratamento<td>Suspensão temporária conforme avaliação</tr><tr><td>Resfriado comum e outras infecções comuns<td>Não contraindicam</tr></table></div>`]]},
+{id:"fases-infancia",g:"Infância",t:"Fases da infância e comportamento alimentar",
+s:"Pelo slide, a infância (OMS) vai do nascimento aos 9 anos. O ritmo de crescimento cai depois do lactente, o apetite fica imprevisível no pré-escolar e a escola passa a pesar nos hábitos do escolar.",
+p:"Pré-escolar (3 a 6 anos): ganha só 2 a 3 kg/ano e 5 a 7 cm/ano; apetite oscila; a saciedade natural regula a ingestão. Escolar (7 a 9 anos): crescimento constante, mais apetite e a escola vira determinante dos hábitos.",
+sec:[
+["Pré-escolar (3 a 6 anos)",`<div class=tw><table><tr><th>Eixo<th>O que acontece</tr><tr><td>Crescimento<td>Ritmo diminui bastante em relação ao lactente: ganho de apenas 2 a 3 kg/ano e 5 a 7 cm/ano</tr><tr><td>Comportamento alimentar<td>Sistema digestivo já comparável ao do adulto, mas o volume gástrico continua pequeno. Necessidades e apetite diminuem e o comportamento fica imprevisível. A ingestão é bem regulada pela saciedade natural da criança</tr><tr><td>Aspectos psicomotores<td>A alimentação fica em segundo plano diante da nova independência. O alimento é classificado visualmente (cor, forma, quantidade), não por valor nutritivo</tr></table></div>`],
+["Escolar (7 a 9 anos)",`<ul><li>Trato gastrointestinal mais desenvolvido e maior volume gástrico; ritmo de crescimento constante.</li><li>Aumento do apetite e das necessidades calóricas devido à maior atividade física.</li><li>A escola assume papel de destaque na manutenção da saúde e no estabelecimento de novos hábitos.</li></ul>`],
+["Como a vida é dividida",`<ul><li>Parâmetros legais e biológicos classificam as fases de formas diferentes (lactente, pré-escolar, escolar, adolescência).</li><li>Segundo a OMS, a infância compreende do nascimento até os 9 anos de idade.</li></ul>`]]},
+{id:"infancia-calculo",g:"Infância",t:"Cálculo das necessidades da criança",
+s:"O cálculo segue 4 passos: GEB e GET (OMS ou Schofield × fator de atividade), refinamento com o EER pediátrico, distribuição de macronutrientes e micronutrientes (IOM/DRI).",
+p:"GET = GEB × FA. OMS usa só o peso; Schofield usa peso e estatura. EER pediátrico: meninos 88,5 − 61,9 × idade; meninas 135,3 − 30,8 × idade (+20 kcal aos 3–8 anos e +25 kcal aos 9–18). Macros: CHO 45–65%, lipídios 30–40% (1–3 a) e 25–35% (4–18 a), proteína 5–20% (1–3 a) e 10–30% (4–18 a).",
+sec:[
+["Os 4 passos",`<ul><li><b>1. Fundação:</b> GEB e GET (equações OMS/Schofield e fator de atividade).</li><li><b>2. Refinamento:</b> EER com equações pediátricas modernas por sexo e idade.</li><li><b>3. Estrutura:</b> distribuição em lipídios, carboidratos e proteínas.</li><li><b>4. Sintonia fina:</b> micronutrientes (IOM/DRI).</li></ul>`],
+["GEB: OMS x Schofield",`<ul><li><b>OMS:</b> variável exigida é só o peso. Rápido, ideal para triagem em consultório.</li><li><b>Schofield:</b> variáveis peso e estatura. Mais preciso por considerar o crescimento linear.</li></ul><div class=tw><table><tr><th>OMS (P em kg)<th>0 a 3 anos<th>3 a 10 anos<th>10 a 18 anos</tr><tr><td>Meninos<td>60,9 P − 54<td>22,7 P + 495<td>12,2 P + 746</tr><tr><td>Meninas<td>61 P − 51<td>22,5 P + 499<td>17,5 P + 651</tr></table></div><div class=tw><table><tr><th>Schofield (P em kg, E em cm)<th>0 a 3 anos<th>3 a 10 anos<th>10 a 18 anos</tr><tr><td>Meninos<td>0,167 P + 15,17 E − 617,6<td>19,59 P + 1,303 E + 414,9<td>16,25 P + 1,372 E + 515,5</tr><tr><td>Meninas<td>16,252 P + 10,232 E − 413,5<td>16,969 P + 1,618 E + 371,2<td>8,365 P + 4,65 E + 200</tr></table></div>`],
+["GET e fator de atividade (FA)",`<ul><li><b>GET = GEB × FA.</b></li><li><b>FA simplificado (triagem):</b> sedentários 1,2 ou 1,3; ativos 1,4 ou 1,5.</li><li><b>FA detalhado (por atividade):</b> dormindo/deitado = GEB × 1,0; atividades muito leves = × 1,3 a 1,5; atividades leves = × 1,6 a 2,5; atividades moderadas a intensas = × 2,5 a 5,0.</li><li><b>Exemplo em 24 h:</b> menina de 6 anos, 20 kg, GEB = 949 kcal. Soma ponderada dos fatores nas horas do dia = 33,9; FA médio = 33,9 ÷ 24 = 1,41; GET = 949 × 1,41.</li></ul>`],
+["EER pediátrico (3 a 8 anos e 9 a 18 anos)",`<ul><li><b>Meninos:</b> EER = [88,5 − (61,9 × idade)] + AF × [(26,7 × P) + (903 × E)] + 20 kcal (3–8 anos) ou + 25 kcal (9–18 anos). E em metros.</li><li><b>Meninas:</b> EER = [135,3 − (30,8 × idade)] + AF × [(10,0 × P) + (934 × E)] + 20 kcal (3–8) ou + 25 kcal (9–18).</li></ul><div class=tw><table><tr><th>Nível de atividade (FAF)<th>AF meninos<th>AF meninas</tr><tr><td>Sedentário (1,0 a &lt;1,4)<td>1,00<td>1,00</tr><tr><td>Pouco ativo (1,4 a &lt;1,6)<td>1,13<td>1,16</tr><tr><td>Ativo (1,6 a &lt;1,9)<td>1,26<td>1,31</tr><tr><td>Muito ativo (1,9 a &lt;2,5)<td>1,42<td>1,56</tr></table></div><p>Na faixa de 9 a 18 anos usam-se os mesmos valores de AF da faixa anterior (como no slide).</p>`],
+["Distribuição de macronutrientes",`<div class=tw><table><tr><th>Macronutriente<th>1 a 3 anos<th>4 a 18 anos</tr><tr><td>Carboidratos<td colspan=2>45% a 65% do VCT (1 a 18 anos)</tr><tr><td>Lipídios<td>30% a 40%<td>25% a 35%</tr><tr><td>Proteínas<td>5% a 20% do VCT<td>10% a 30% do VCT</tr></table></div><p><b>Por que:</b> a necessidade lipídica proporcional diminui após os 3 anos para dar espaço à proteína.</p>`],
+["Proteínas: relativa x absoluta (IOM, 2002)",`<ul><li>A proteína deve representar em média 12% a 15% do VET.</li><li><b>Necessidade relativa (g/kg/dia) cai:</b> 1 a 3 anos: 1,2 g/kg (FAO/OMS) ou 1,05 g/kg (IOM); 4 a 8 anos: 0,95 g/kg; 14 a 18 anos: 0,85 g/kg.</li><li><b>Necessidade absoluta (g/dia) sobe:</b> 1 a 3 anos: 13 g; 4 a 8 anos: 19 g; 9 a 13 anos: 34 g; 14 a 18 anos: 52 g (meninos) e 46 g (meninas).</li></ul>`],
+["Micronutrientes críticos",`<div class=tw><table><tr><th>Nutriente<th>1–3 anos<th>4–8 anos<th>9–13 anos</tr><tr><td>Cálcio<td>500 mg<td>800 mg<td>1.300 mg</tr><tr><td>Ferro<td>7 mg<td>10 mg<td>8 mg</tr></table></div><ul><li><b>Vitamina A (SBP):</b> recomendação geral 400 a 900 mcg de retinol/dia (1.200 a 3.000 UI/dia).</li><li><b>Vitamina D (SBP):</b> 400 a 600 UI/dia (10 a 15 mcg/dia).</li></ul>`]]},
+{id:"infancia-suplementacao",g:"Infância",t:"Suplementação: ferro, vitamina A e D (SBP)",
+s:"A profilaxia de ferro em lactentes saudáveis tem dois ciclos de 3 meses com pausa de 3 meses entre eles. Prematuros e de baixo peso começam aos 30 dias com dose por faixa de peso.",
+p:"Ferro saudável a termo: 10 a 12,5 mg/dia de ferro elementar do 6º ao 9º mês, pausa do 9º ao 12º, retomada do 12º ao 15º, fim aos 24 meses (como no slide). Prematuros: 2, 3 ou 4 mg/kg/dia por peso, depois 1 mg/kg/dia. Vit D 400 UI/dia até 1 ano; vit A 100.000 UI (6–11 m) e 200.000 UI (12–59 m) a cada 6 meses.",
+sec:[
+["Ferro: protocolo base (lactentes saudáveis, a termo, peso adequado)",`<div class=tw><table><tr><th>Período<th>Conduta</tr><tr><td>Mês 6 ao 9 (ciclo I)<td>10 a 12,5 mg/dia de ferro elementar</tr><tr><td>Mês 9 ao 12<td>Pausa fisiológica (3 meses)</tr><tr><td>Mês 12 ao 15 (ciclo II)<td>Retomada: 10 a 12,5 mg/dia</tr><tr><td>Mês 15 ao 24<td>Fim da suplementação</tr></table></div><p><b>Atenção:</b> a profilaxia baseia-se em dois ciclos ativos de 3 meses, intercalados obrigatoriamente por pausa de 3 meses (slide "Diretrizes SBP, atualização 2026").</p>`],
+["Prematuros e baixo peso",`<ul><li><b>Início obrigatório aos 30 dias de vida.</b></li><li>Peso de 1.500 g a 2.500 g: <b>2 mg/kg/dia</b>.</li><li>Peso de 1.000 g a 1.500 g: <b>3 mg/kg/dia</b>.</li><li>Peso &lt; 1.000 g: <b>4 mg/kg/dia</b>.</li><li><b>Manutenção:</b> após 1 ano de idade, todas as faixas convergem para 1 mg/kg/dia até os 24 meses.</li></ul>`],
+["Vitaminas D e A",`<div class=tw><table><tr><th>Vitamina D<th>Vitamina A</tr><tr><td>1ª semana de vida até 1 ano: 400 UI/dia<br>1 a 2 anos: 600 UI/dia<td>6 a 11 meses: 100.000 UI a cada 6 meses<br>12 a 59 meses: 200.000 UI a cada 6 meses</tr></table></div>`]]},
+{id:"introducao-alimentar",g:"Infância",t:"Introdução alimentar (complemento)",
+s:"A partir dos 6 meses o leite materno continua e entram alimentos complementares de verdade, em textura adequada e sem açúcar nem ultraprocessados.",
+p:"AME até 6 meses; depois alimentos complementares e leite materno até 2 anos ou mais. Ferro, zinco e vitamina A merecem atenção. Evitar açúcar, ultraprocessados e mel antes de 1 ano.",
+sec:[
+["Pontos-chave (conteúdo complementar)",`<ul><li><i>Este tópico não está nos slides enviados: baseia-se no Guia Alimentar para Crianças Brasileiras Menores de 2 Anos (Ministério da Saúde). Confira com o material da professora.</i></li><li><b>Quando começar:</b> aos 6 meses completos, mantendo o leite materno em livre demanda.</li><li><b>Alimentos:</b> in natura ou minimamente processados (frutas, legumes, feijão, cereais, carnes, ovos), oferecidos separados no prato, com texturas progressivas (amassados, picados, depois pedaços).</li><li><b>Ferro:</b> oferecer carnes e feijão todos os dias; juntar uma fonte de vitamina C na refeição melhora a absorção do ferro não heme.</li><li><b>Evitar:</b> açúcar, ultraprocessados, sucos industrializados, mel antes de 1 ano (risco de botulismo) e excesso de sal.</li><li><b>Alimentação responsiva:</b> respeitar fome e saciedade; a recusa inicial é comum e o alimento pode ser reofertado várias vezes.</li><li><b>Água:</b> oferecer em copo ou colher nos intervalos, após o início dos alimentos.</li></ul>`]]},
+{id:"exames-prenatal",g:"Exames laboratoriais",t:"Exames do pré-natal e infecções",
+s:"Os exames identificam condições de base, rastreiam infecções com risco de transmissão vertical e orientam a conduta nutricional. São a base para proteger a saúde materna e o desenvolvimento fetal.",
+p:"Início: hemograma, ABO/Rh, Coombs indireto, glicemia de jejum, sífilis, HIV, hepatites, toxoplasmose, EAS e urocultura. 24–28 sem: TOTG 75 g. 3º tri: repetir sífilis e HIV. 35–37 sem: cultura para estreptococo do grupo B.",
+sec:[
+["Avaliação laboratorial no início da gestação",`<ul><li><b>Hemograma completo:</b> avalia anemia, alterações hematológicas e plaquetas. Importância nutricional: a anemia na gestação é majoritariamente por deficiência de ferro, e o hemograma guia a suplementação imediata.</li><li><b>Tipagem sanguínea ABO e fator Rh:</b> identifica o grupo e o risco de incompatibilidade Rh.</li><li><b>Coombs indireto:</b> pesquisa anticorpos contra hemácias fetais, sobretudo em gestantes Rh negativo.</li><li><b>Glicemia de jejum:</b> investiga alterações da glicemia e risco de diabetes.</li></ul>`],
+["Rastreamento de infecções (transmissão vertical)",`<div class=tw><table><tr><th>Exame<th>Para que serve</tr><tr><td>Sífilis (teste rápido, VDRL ou RPR)<td>Identifica a infecção e acompanha o tratamento</tr><tr><td>HIV (teste rápido ou sorologia)<td>Identifica a infecção para bloquear a transmissão vertical</tr><tr><td>Hepatite B (HBsAg)<td>Investiga infecção ativa pelo HBV</tr><tr><td>Hepatite C (anti-HCV)<td>Investiga exposição prévia ou atual ao HCV</tr><tr><td>Toxoplasmose (IgG e IgM)<td>Avalia exposição prévia e possível infecção aguda recente</tr></table></div><p><b>Ponto crítico:</b> sífilis e HIV devem ser repetidos durante a gestação, conforme protocolo, especialmente no 3º trimestre.</p>`],
+["Urina e função renal",`<ul><li><b>EAS (urina tipo 1):</b> leucócitos e nitrito (possível infecção urinária); proteínas (síndromes hipertensivas); glicose e cetonas (avaliação metabólica); hemácias (sangramento urinário).</li><li><b>Urocultura com antibiograma:</b> identifica a bactéria e rastreia bacteriúria assintomática; o antibiograma guia a escolha do antibiótico.</li><li><b>Atenção:</b> infecção urinária na gestação aumenta o risco de pielonefrite e parto prematuro.</li></ul>`],
+["Exames por trimestre",`<div class=tw><table><tr><th>1º tri (1ª consulta)<th>2º tri (24–28 sem)<th>3º tri</tr><tr><td>Hemograma, ABO/Rh e Coombs (quando indicado), glicemia de jejum, sífilis, HIV e hepatites, toxoplasmose, EAS e urocultura<td>TOTG 75 g (rastreamento do DMG), repetir toxoplasmose em suscetíveis, Coombs indireto em Rh negativo<td>Hemograma, repetir sífilis e HIV (obrigatório), EAS e urocultura conforme protocolo, toxoplasmose em suscetíveis</tr></table></div>`],
+["Exames complementares conforme a clínica",`<ul><li>Disfunção tireoidiana: TSH e T4 livre.</li><li>Suspeita de deficiência de ferro: ferritina.</li><li>Alterações renais ou situações de risco: creatinina e ureia.</li><li>Investigação de doença hipertensiva: proteinúria ou relação proteína/creatinina.</li><li>Protocolo local (geralmente 35 a 37 semanas): cultura para <i>Streptococcus</i> do grupo B.</li><li>Os exames são o "mapa": a interpretação deve ser individualizada e ligada à avaliação clínica, nutricional e obstétrica.</li></ul>`]]},
+{id:"perfil-glicidico",g:"Exames laboratoriais",t:"Perfil glicídico e diabetes (gestante e criança)",
+s:"O perfil glicídico combina glicemia de jejum, TOTG e hemoglobina glicada. Na gestação o diagnóstico de DMG exige apenas um valor alterado; na criança as faixas são normal, pré-diabetes e diabetes.",
+p:"DMG: jejum 92–125; TOTG 75 g (24–28 sem) com 1 h ≥180 e 2 h 153–199 mg/dL; basta um valor. Jejum ≥126 = diabetes prévio. Criança: jejum 70–99 normal, 100–125 pré-diabetes, ≥126 diabetes; HbA1c &lt;5,7% normal, 5,7–6,4% pré, ≥6,5% diabetes.",
+sec:[
+["Matriz de investigação",`<div class=tw><table><tr><th>Exame<th>O que é<th>Como se faz<th>Objetivo</tr><tr><td>Glicemia de jejum<td>Glicose exata no sangue no momento da coleta<td>Jejum de pelo menos 8 horas<td>Avaliar o processamento do açúcar após período sem alimento (rotina mais comum)</tr><tr><td>TOTG (curva glicêmica)<td>Resposta do organismo a uma carga alta de açúcar<td>Coleta em jejum e após beber solução açucarada<td>Detectar alterações que o jejum não mostra (ex.: DMG)</tr><tr><td>Hemoglobina glicada (HbA1c)<td>Média da glicemia nos últimos 2 a 3 meses<td>Coleta simples, sem jejum<td>Histórico a longo prazo; evita diagnóstico mascarado por um dia isolado de dieta</tr></table></div>`],
+["Diabetes mellitus gestacional (SBD, 2020)",`<ul><li><b>Início do pré-natal (&lt;20 sem), glicemia de jejum:</b> ≥126 mg/dL = diabetes prévio; 92 a 125 = DMG; &lt;92 = reavaliar entre 24 e 28 semanas.</li><li><b>24 a 28 semanas, TOTG 75 g:</b> jejum ≥92; 1 hora ≥180; 2 horas ≥153 mg/dL. <b>Basta um ou mais valores iguais ou acima do ponto de corte.</b></li><li><b>Conduta:</b> intervenções alimentares, monitoramento glicêmico rigoroso, controle do ganho de peso e, quando necessário, tratamento farmacológico.</li><li><b>Por que acontece:</b> lactogênio placentário e resistência à insulina (ação reduzida em 50 a 60% no fim da gestação).</li></ul>`],
+["Escalas diagnósticas na criança",`<div class=tw><table><tr><th>Exame<th>Normal<th>Pré-diabetes<th>Diabetes</tr><tr><td>Glicemia de jejum (≥1 ano, 8 h de jejum)<td>70 a 99 mg/dL<td>100 a 125 mg/dL<td>≥126 mg/dL</tr><tr><td>Glicemia pós-prandial (2 h)<td>Até 140 mg/dL<td>140 a 199 mg/dL<td>≥200 mg/dL</tr><tr><td>Hemoglobina glicada (HbA1c)<td>&lt;5,7%<td>5,7% a 6,4%<td>≥6,5%</tr></table></div>`]]},
+{id:"perfil-lipidico",g:"Exames laboratoriais",t:"Perfil lipídico e exames de rotina na infância",
+s:"Os valores pediátricos são mais rigorosos que os de adultos, com foco na prevenção cardiovascular. O perfil lipídico entra na rotina a partir dos 10 anos.",
+p:"Exames de rotina: 1 ano (anemia/ferro), 2 e 5 anos (repetição), a partir de 10 anos (perfil lipídico, mesmo sem obesidade). Metas 2–19 anos: CT &lt;170, LDL &lt;110, HDL &gt;45; TG &lt;75 (0–9 a) e &lt;90 (10–19 a) em jejum.",
+sec:[
+["Jornada dos exames de rotina",`<ul><li><b>1 ano:</b> primeira coleta de sangue; checar indícios de anemia e estoques de ferro. Adicionais: urina e fezes, se necessário.</li><li><b>2 e 5 anos:</b> repetição teórica dos exames iniciais.</li><li><b>A partir dos 10 anos:</b> adição do perfil lipídico (colesterol e triglicérides), solicitado independentemente de a criança ser obesa ou não.</li><li><b>Exceção:</b> a periodicidade muda se houver histórico familiar de diabetes ou doenças cardiovasculares (infarto, AVC, hipertensão).</li></ul>`],
+["Colesterol, lipoproteínas e triglicerídeos",`<ul><li><b>Colesterol total:</b> soma de todas as frações no sangue. Vem do fígado (produzido pelo corpo) e da dieta; é essencial para estruturar células e produzir hormônios.</li><li>O colesterol não se mistura ao sangue: é carregado por lipoproteínas.</li><li><b>LDL (colesterol "ruim"):</b> leva colesterol do fígado às células; em excesso se acumula nas artérias (aterosclerose, risco de infarto e AVC).</li><li><b>HDL (colesterol "bom"):</b> faz o caminho inverso, recolhe o excesso dos tecidos e leva ao fígado; níveis altos são protetores.</li><li><b>VLDL:</b> lipoproteína de muito baixa densidade que carrega principalmente triglicerídeos; considerada colesterol ruim.</li><li><b>Triglicerídeos:</b> principal reserva de energia; produzidos pelo organismo e derivados da dieta (carboidratos e açúcares). Em excesso se associam a ganho de peso, diabetes e risco cardiovascular.</li></ul>`],
+["Valores desejáveis (2 a 19 anos, Diretrizes SBC)",`<div class=tw><table><tr><th>Exame<th>Com jejum<th>Sem jejum</tr><tr><td>Colesterol total<td>&lt;170 mg/dL<td>&lt;170 mg/dL</tr><tr><td>LDL-c<td>&lt;110 mg/dL<td>&lt;110 mg/dL</tr><tr><td>HDL-c<td>&gt;45 mg/dL<td>&gt;45 mg/dL</tr><tr><td>Triglicerídeos 0 a 9 anos<td>&lt;75 mg/dL<td>&lt;85 mg/dL</tr><tr><td>Triglicerídeos 10 a 19 anos<td>&lt;90 mg/dL<td>&lt;100 mg/dL</tr></table></div>`]]},
+{id:"hemograma-indices",g:"Exames laboratoriais",t:"Hemograma, VCM/HCM e definição de anemia",
+s:"O hemograma avalia série vermelha, brancos e plaquetas. Os índices hematimétricos (VCM, HCM, CHCM, RDW) classificam a anemia pelo tamanho e pela cor das hemácias.",
+p:"VCM = tamanho; HCM = hemoglobina por hemácia; CHCM = concentração; RDW = variação de tamanho. Ferropriva: microcitose (VCM baixo), hipocromia (HCM baixo), RDW alto e ferritina baixa. Anemia: Hb &lt;11 g/dL no 1º e 3º tri e &lt;10,5 no 2º.",
+sec:[
+["Componentes do hemograma",`<ul><li><b>Hemácias:</b> transportam O2 dos pulmões e CO2 de volta.</li><li><b>Hemoglobina:</b> proteína rica em ferro dentro da hemácia; dá a cor vermelha e se liga ao O2.</li><li><b>Hematócrito:</b> percentual do volume do sangue ocupado pelas hemácias.</li><li><b>Leucócitos:</b> células de defesa (vírus, bactérias, fungos).</li><li><b>Plaquetas:</b> fragmentos celulares que estancam sangramentos (coagulação).</li></ul>`],
+["Valores por fase",`<div class=tw><table><tr><th>Parâmetro<th>Recém-nascido<th>1 a 6 anos<th>Referência geral</tr><tr><td>Hemoglobina<td>14 a 24 g/dL<td>11 a 16 g/dL<td>11,5 a 15,5 g/dL</tr><tr><td>Hematócrito<td>44% a 64%<td>33% a 43%<td>35% a 45%</tr><tr><td>Hemácias<td>-<td>-<td>4,1 a 5,5 milhões/mm³</tr><tr><td>Leucócitos<td>-<td>-<td>5.000 a 15.000/mm³</tr><tr><td>Plaquetas<td>-<td>-<td>150.000 a 450.000/mm³</tr></table></div>`],
+["Índices hematimétricos (VCM, HCM, CHCM, RDW)",`<div class=tw><table><tr><th>Índice<th>O que mede<th>Alterações</tr><tr><td>VCM (volume corpuscular médio)<td>Tamanho médio das hemácias<td>Baixo = microcítica; alto = macrocítica</tr><tr><td>HCM (hemoglobina corpuscular média)<td>Quantidade média de hemoglobina em cada hemácia<td>Baixo = hipocromia</tr><tr><td>CHCM<td>Concentração da hemoglobina em relação ao volume<td>Baixo = hemácias pálidas (hipocrômicas)</tr><tr><td>RDW<td>Variação do tamanho entre as hemácias<td>Alto = tamanhos muito diferentes (sinal precoce de alteração)</tr></table></div><p><b>Valores usuais de laboratório (complemento, variam por serviço):</b> VCM em torno de 80 a 100 fL; HCM em torno de 27 a 32 pg. Confira a faixa do seu laboratório ou da professora.</p><p><b>Raciocínio:</b> hemodiluição fisiológica da gestação = Hb baixa com VCM e HCM normais. Anemia ferropriva = VCM e HCM baixos, RDW alto e ferritina baixa. Anemia megaloblástica (folato ou B12) = VCM alto.</p>`],
+["Pontos de corte SBP para anemia (hemoglobina)",`<div class=tw><table><tr><th>Grupo<th>Anemia se Hb</tr><tr><td>Lactentes (6 a 23 meses)<td>&lt;10,5 g/dL</tr><tr><td>Pré-escolares (24 a 59 meses)<td>&lt;11,0 g/dL</tr><tr><td>Escolares (5 a 11 anos)<td>&lt;11,5 g/dL</tr><tr><td>Adolescentes (12 a 14 anos) e mulheres não grávidas (15 a 65 anos)<td>&lt;12,0 g/dL</tr><tr><td>Homens (15 a 65 anos)<td>&lt;13,0 g/dL</tr><tr><td>Gestantes<td>1º e 3º trimestres &lt;11,0; 2º trimestre &lt;10,5 g/dL</tr></table></div>`]]},
+{id:"perfil-ferro",g:"Exames laboratoriais",t:"Deficiência de ferro: tabelas e perfil do ferro",
+s:"O perfil do ferro combina ferritina (reserva), ferro sérico (carga), transferrina e CTLF (transporte) e saturação da transferrina (ocupação). A deficiência evolui em três estágios até a anemia.",
+p:"Ferritina é o melhor marcador de reserva. Corte da ferritina: &lt;12 mcg/L até 5 anos e &lt;15 acima, mas &lt;30 e &lt;70 se houver inflamação. Saturação &lt;20% = deficiência. Na deficiência a transferrina/CTLF sobem. Vitamina D deficiente &lt;20 ng/mL.",
+sec:[
+["Logística do ferro",`<ul><li><b>Ferro sérico:</b> mineral circulante (a carga). Baixo = anemia; alto = sobrecarga.</li><li><b>Transferrina:</b> proteína que transporta o ferro (a frota). Se falta ferro, o corpo produz mais para captar o máximo.</li><li><b>CTLF:</b> capacidade total de ligação do ferro, mede as "vagas livres". Na anemia ferropriva a capacidade aumenta.</li><li><b>Saturação da transferrina:</b> percentual de vagas ocupadas. Abaixo de 20% = deficiência; acima de 50% = sobrecarga.</li><li><b>Ferritina:</b> proteína de armazenamento nas células (fígado e medula); é o melhor medidor das reservas totais.</li></ul>`],
+["Valores de referência",`<div class=tw><table><tr><th>Exame<th>Referência</tr><tr><td>Ferro sérico<td>Recém-nascidos 100 a 250 µg/dL; abaixo de 7 anos 40 a 100 µg/dL; acima de 7 anos 50 a 120 µg/dL</tr><tr><td>Ferritina<td>Recém-nascidos 25 a 200 ng/mL; lactentes (2 a 5 meses) 50 a 200 ng/mL; crianças (6 meses a 15 anos) 7 a 140 ng/mL</tr><tr><td>Transferrina<td>200 a 400 mg/dL (varia por laboratório)</tr><tr><td>CTLF<td>250 a 425 µg/dL</tr><tr><td>Saturação da transferrina<td>Normal 15% a 50%; abaixo de 16% em menores de 5 anos indica possível deficiência</tr></table></div>`],
+["Pontos de corte da ferritina (deficiência)",`<div class=tw><table><tr><th>Idade<th>Paciente estável (sem infecção/inflamação)<th>Com infecção/inflamação</tr><tr><td>0 a 23 meses<td>&lt;12 mcg/L<td>&lt;30 mcg/L</tr><tr><td>24 a 59 meses<td>&lt;12 mcg/L<td>&lt;30 mcg/L</tr><tr><td>5 a &lt;10 anos<td>&lt;15 mcg/L<td>&lt;70 mcg/L</tr><tr><td>10 a &lt;20 anos<td>&lt;15 mcg/L<td>&lt;70 mcg/L</tr></table></div><p><b>Por que:</b> a ferritina é uma proteína de fase aguda e sobe na inflamação, então o limiar de deficiência é mais alto nesses casos.</p>`],
+["Evolução: da depleção à anemia ferropriva",`<div class=tw><table><tr><th>Estágio<th>Ferritina<th>Ferro sérico<th>TIBC/CTLF<th>Saturação<th>Morfologia</tr><tr><td>1. Depleção dos estoques<td>Baixa<td>Normal<td>Normal<td>Normal<td>Normal</tr><tr><td>2. Deficiência de ferro<td>Baixa<td>Baixo<td>Alta<td>Baixa<td>Ainda normal</tr><tr><td>3. Anemia ferropriva<td>Baixa<td>Baixo<td>Alta<td>Baixa<td>VCM baixo (microcitose), HCM baixo (hipocromia), RDW alto</tr></table></div><p>Os estágios 1 e 2 são a fase assintomática "oculta".</p>`],
+["Vitamina D (SBP)",`<ul><li><b>Deficiente:</b> abaixo de 20 ng/mL. <b>Insuficiente:</b> 21 a 29 ng/mL. <b>Ideal e suficiente:</b> 40 a 60 ng/mL.</li><li>Laudos gerais costumam aceitar valores acima de 20 ng/mL, mas a SBP recomenda buscar a faixa ideal (40 a 60) para a saúde óssea e o desenvolvimento infantil.</li></ul>`]]},
+];
+
+const F=[
+["Qual peso usar para o IMC de base?","O peso pré-gestacional (antes de engravidar)."],
+["Uma gestante com sobrepeso deve perder peso?","Não. Na gestação não se deve perder peso; promover hábitos saudáveis."],
+["Recomendação de folato na gestação?","600 µg/dia (200 µg da dieta + 400 µg sintético)."],
+["RDA de ferro na gestante (2º e 3º trimestres)?","27 mg/dia (máximo 45 mg)."],
+["Risco do excesso de vitamina A?","Defeitos congênitos (teratogenia)."],
+["Dose de DHA para gestantes e lactantes no Brasil?","200 mg/dia."],
+["Por que ocorre constipação na gestação?","A progesterona relaxa o músculo liso e reduz o peristaltismo (a partir da 20ª semana)."],
+["Diferença entre pré-eclâmpsia e hipertensão gestacional?","Pré-eclâmpsia tem proteinúria (≥300 mg/24 h); a gestacional não."],
+["Critério de DMG na glicemia de jejum?","92 a 125 mg/dL (≥126 = diabetes)."],
+["Por que o leite não é produzido durante a gestação?","Progesterona e estrogênio altos inibem a ação final da prolactina; caem após a expulsão da placenta."],
+["Qual hormônio produz e qual ejeta o leite?","Prolactina produz (hipófise anterior); ocitocina ejeta (hipófise posterior)."],
+["O que é o fator inibidor da lactação?","Substância no leite que reduz a produção quando a mama fica cheia."],
+["Relação soro:caseína do leite maduro e do leite de vaca?","60:40 no humano; 18:82 no de vaca."],
+["Quais sinais confiáveis de pouco leite?","Pouco ganho de peso e urina escassa e concentrada (<6×/dia)."],
+["Até quando o aleitamento é exclusivo e até quando deve continuar?","Exclusivo até 6 meses; complementado até 2 anos ou mais."],
+["O que caracteriza o colostro?","Viscoso, rico em proteínas e IgA, com menos lactose e gordura; produzido até cerca de 7 dias."],
+["Qual a causa mais comum de fissura mamilar?","Pega e/ou posição inadequadas."],
+["Sinais de pega correta?","Boca bem aberta, mais aréola visível acima, lábio inferior evertido, queixo na mama, sucção lenta e profunda."],
+["Anemia fisiológica x ferropriva?","Fisiológica: hemodiluição, VCM/HCM normais. Ferropriva: microcitose e ferritina baixa."],
+["Qual infecção materna contraindica a amamentação no Brasil?","HIV (e HTLV-1/2)."],
+["Como se calcula a idade gestacional pela DUM?","Dias entre a DUM e a consulta ÷ 7 = semanas."],
+["Se a DUM é de dia incerto, que dia se considera no início, meio e final do mês?","Dia 5 (início), dia 15 (meio) e dia 25 (final)."],
+["Faixa de ganho de peso até 40 semanas na gestante eutrófica?","8 a 12 kg."],
+["Faixa de ganho até 40 semanas: baixo peso, sobrepeso e obesidade?","Baixo peso 9,7–12,2 kg; sobrepeso 7–9 kg; obesidade 5–7,2 kg."],
+["Quanto do ganho de peso de 12 kg é o bebê, a placenta e o líquido amniótico?","Bebê 3 kg; placenta 1 kg; líquido amniótico 1 kg."],
+["Regra de ouro da RDA para energia na gestação?","Somar +300 kcal ao GET pré-gestacional a partir do 2º trimestre."],
+["Fórmula da DRI para o 2º e 3º trimestres?","EER pré-gestacional + (8 kcal × IG em semanas) + 180 kcal. No 1º trimestre, sem acréscimo."],
+["Deposição de energia por IMC pré-gestacional (Diretrizes 2023)?","Baixo peso +300; normal +200; sobrepeso +150; obesidade −50 kcal/dia."],
+["Faixa de proteína na gestação (% do VET) e recomendação-base?","10 a 15% do VET; base de 0,91 g/kg/dia."],
+["Metas de carboidratos, lipídios, fibras e açúcar na gestação?","CHO 55–75% do VET; lipídios 15–30%; fibras ≥25 g; açúcar de adição <10% do VET."],
+["Quanto de água por dia para a gestante?","3 litros por dia."],
+["Distribuição por refeição usada no exemplo da gestante?","Café 25%, lanche da manhã 5%, almoço 35%, lanche da tarde 5%, jantar 25%, lanche da noite 5%."],
+["Quando se repetem sífilis e HIV na gestação?","Devem ser repetidos, especialmente no 3º trimestre."],
+["Qual exame de rastreio do DMG e quando é feito?","TOTG 75 g, entre 24 e 28 semanas."],
+["Pontos de corte do TOTG 75 g para DMG?","Jejum ≥92; 1 h ≥180; 2 h ≥153 mg/dL (basta um valor)."],
+["Corte de hemoglobina para anemia na gestante?","<11 g/dL no 1º e 3º trimestres; <10,5 g/dL no 2º."],
+["Para que serve o EAS e a urocultura com antibiograma na gestação?","EAS: infecção urinária, proteínas, glicose. Urocultura: acha a bactéria e rastreia bacteriúria assintomática; antibiograma escolhe o antibiótico."],
+["Qual o custo energético do leite aos 0–6 meses e aos 7–12 meses?","540 kcal/dia e 380 kcal/dia."],
+["Acréscimo calórico da nutriz no 1º e no 2º semestre (IOM e FAO)?","IOM +500 e +400 kcal; FAO +675 e +460 kcal."],
+["Adicional de proteína da nutriz?","+19 g/dia no 1º semestre; +12,5 g/dia no 2º."],
+["Qual o piso de energia para a nutriz?","Nunca abaixo de 1.800 kcal/dia."],
+["Limite de cafeína e conduta com álcool na lactação?","Até 300 mg/dia de cafeína (≈2 xícaras); álcool com restrição severa, aguardando no mínimo 2 h antes de amamentar."],
+["Perda de peso fisiológica da nutriz?","Cerca de 0,8 kg/mês, por mobilização de 140–170 kcal/dia da reserva."],
+["Vitamina K ao recém-nascido amamentado?","1 mg por via intramuscular nas primeiras 6 horas de vida."],
+["Diferença entre ingurgitamento, trauma mamilar e ducto obstruído?","Ingurgitamento: mama globosa e brilhante (esvaziar). Trauma mamilar: pega incorreta (corrigir a pega). Ducto obstruído: caroço localizado ou ponto branco (desobstruir)."],
+["Sinais de mastite e conduta?","Mama inchada, vermelha, quente e dolorosa, com febre e calafrios. Manter o esvaziamento, repouso, analgesia e avaliação médica."],
+["O que é candidíase mamária e como se trata?","Infecção por fungo no mamilo e na boca do bebê; tratar mãe e bebê ao mesmo tempo."],
+["Contraindicações absolutas da amamentação (slide)?","Galactosemia do lactente, HIV materno, quimio/radioterapia ativas e fármacos incompatíveis."],
+["O que é relactação?","Reestabelecer a produção de leite depois de uma interrupção. Fluxo consistente em 12–14 dias; estabelecida na 3ª–4ª semana."],
+["Quais os métodos de relactação/lactação adotiva?","Copo/colher após sucção seca de 5–10 min, ou sonda/relactador junto ao mamilo com seringa ou frasco."],
+["Fatores que ajudam na relactação?","Bebê mais novo, menor tempo de interrupção, motivação, rede de apoio e paciência."],
+["Quando a OMS considera a infância (slide)?","Do nascimento até os 9 anos."],
+["Crescimento do pré-escolar?","2 a 3 kg/ano e 5 a 7 cm/ano; apetite imprevisível."],
+["Qual a diferença entre GEB pela OMS e por Schofield?","OMS usa só o peso (triagem rápida); Schofield usa peso e estatura (mais preciso)."],
+["Como se calcula o GET da criança?","GET = GEB × fator de atividade (FA)."],
+["Fórmula de EER para meninos e meninas (idade)?","Meninos: 88,5 − 61,9 × idade. Meninas: 135,3 − 30,8 × idade. Depois + AF × (peso e estatura) + 20 kcal (3–8 anos) ou 25 kcal (9–18)."],
+["Distribuição de macros na infância?","CHO 45–65%; lipídios 30–40% (1–3 anos) e 25–35% (4–18); proteína 5–20% (1–3 anos) e 10–30% (4–18)."],
+["O 'paradoxo' da proteína na infância?","A necessidade relativa (g/kg) cai com a idade, mas a absoluta (g/dia) sobe."],
+["Cálcio e ferro na infância (1–3, 4–8, 9–13 anos)?","Cálcio 500, 800 e 1.300 mg; ferro 7, 10 e 8 mg."],
+["Protocolo de ferro profilático em lactentes saudáveis (SBP)?","10–12,5 mg/dia de ferro elementar: ciclo de 3 meses, pausa de 3 meses, novo ciclo de 3 meses; fim aos 24 meses."],
+["Dose de ferro em prematuros por faixa de peso?","1.500–2.500 g: 2 mg/kg/dia; 1.000–1.500 g: 3; <1.000 g: 4. Começa aos 30 dias; após 1 ano, 1 mg/kg/dia até 24 meses."],
+["Suplementação de vitamina D e A na infância?","Vit D: 400 UI/dia até 1 ano e 600 UI/dia de 1 a 2 anos. Vit A: 100.000 UI (6–11 m) e 200.000 UI (12–59 m) a cada 6 meses."],
+["Quando se começa a introdução alimentar?","Aos 6 meses completos, mantendo o leite materno."],
+["Quando se pede perfil lipídico na criança?","A partir dos 10 anos, mesmo sem obesidade (antes se houver história familiar)."],
+["Valores desejáveis de lipídios em crianças de 2 a 19 anos?","CT <170; LDL <110; HDL >45; TG <75 (0–9 anos) e <90 (10–19) em jejum."],
+["Escala de glicemia de jejum na criança?","Normal 70–99; pré-diabetes 100–125; diabetes ≥126 mg/dL."],
+["Valores de HbA1c na criança?","<5,7% normal; 5,7–6,4% pré-diabetes; ≥6,5% diabetes."],
+["O que é VCM e o que indica?","Volume corpuscular médio: tamanho das hemácias. Baixo = microcitose; alto = macrocitose."],
+["O que é HCM e CHCM?","HCM: quantidade média de hemoglobina por hemácia. CHCM: concentração da hemoglobina em relação ao volume (baixo = hipocromia)."],
+["O que é o RDW?","Variação do tamanho entre as hemácias; alto = anisocitose, sinal precoce."],
+["Pontos de corte de ferritina na deficiência (estável x inflamação)?","<12 mcg/L até 5 anos e <15 acima; com inflamação, <30 até 5 anos e <70 acima."],
+["Como fica o perfil do ferro na anemia ferropriva?","Ferritina baixa, ferro sérico baixo, saturação baixa, TIBC/CTLF alta; VCM e HCM baixos, RDW alto."],
+["Valores de saturação da transferrina?","Normal 15–50%; <20% = deficiência; >50% = sobrecarga."],
+["Classificação da vitamina D (SBP)?","Deficiente <20 ng/mL; insuficiente 21–29; ideal 40–60."]
+
+];
+
+/* Banco: ["c"|"a", "G"|"L", enunciado, alternativas|espelho, índice correto, explicação] */
+const B=[
+["c","G","Gestante de 20 semanas, assintomática, tem Hb de 10,8 g/dL com VCM e HCM normais e ferritina adequada. A interpretação mais coerente é:",["Anemia ferropriva instalada, com indicação de dose terapêutica de ferro","Hemodiluição fisiológica, pois o plasma cresce mais que a massa de hemácias","Anemia megaloblástica por deficiência de folato","Hemólise causada pela progesterona"],1,"O plasma aumenta cerca de 50% e a massa de hemoglobina cerca de 20%, reduzindo a concentração de Hb sem alterar os índices hematimétricos. Na ferropriva haveria microcitose e ferritina baixa."],
+["c","G","A suplementação de ácido fólico é enfatizada antes da concepção e no início da gestação principalmente para:",["Prevenir defeitos de fechamento do tubo neural","Aumentar a massa eritrocitária no 3º trimestre","Reduzir isoladamente o risco de pré-eclâmpsia","Prevenir a hipocalcemia neonatal"],0,"O tubo neural fecha nas primeiras semanas, muitas vezes antes de a mulher saber que está grávida. A recomendação é de 600 µg/dia, com 400 µg sintéticos."],
+["c","G","A maior resistência à insulina no fim da gestação, que poupa glicose para o feto, deve-se principalmente a:",["Aumento da HCG","Ação de hormônios placentários, como o lactogênio placentário","Queda da progesterona","Aumento da ação da insulina mediado pelo estrogênio"],1,"O lactogênio placentário antagoniza a insulina; por isso a gestação é diabetogênica e sustenta o risco de DMG."],
+["c","G","Gestante de 26 semanas queixa-se de constipação. Qual associação entre mecanismo e conduta é mais adequada?",["Aumento do ferro sérico; suspender frutas e verduras","Hemodiluição; prescrever laxativos de rotina","Redução da motilidade intestinal pela progesterona; aumentar água, fibras e atividade física","Excesso de HCl gástrico; reduzir líquidos"],2,"A progesterona relaxa a musculatura lisa e torna o cólon lento. A conduta inicial é dietética: água, fibras, frutas com casca e bagaço, ameixa e exercício."],
+["c","G","Para gestante no 1º trimestre com náuseas matinais, a orientação mais adequada é:",["Manter jejum prolongado até o enjoo passar","Concentrar a dieta em frituras para aumentar a densidade calórica","Fracionar em pequenas refeições, preferir alimentos em temperatura ambiente e evitar gordurosos e odores fortes","Oferecer refeições muito quentes e bem temperadas"],2,"O olfato aumenta no 1º trimestre e o jejum piora o enjoo. Gordura e odores fortes pioram os sintomas."],
+["c","G","Gestante com obesidade pré-gestacional deseja emagrecer durante a gravidez. A conduta mais adequada é:",["Restrição calórica severa, pois a reserva materna sustenta o feto","Suspender carboidratos a partir do 2º trimestre","Orientar hábitos saudáveis e ganho de peso adequado à categoria de IMC, sem perda de peso","Dispensar acompanhamento, pois o risco é menor"],2,"Na gestação não se deve perder peso, mesmo com sobrepeso ou obesidade; o ganho recomendado é menor, mas ainda existe."],
+["c","G","O ganho de peso gestacional insuficiente está mais associado a:",["Macrossomia e distocia","Restrição de crescimento fetal e baixo peso ao nascer","Diabetes gestacional por resistência à insulina","Retenção de peso no pós-parto"],1,"Ganho insuficiente reduz a oferta de nutrientes ao feto. Macrossomia, DMG e retenção pós-parto se associam ao ganho excessivo."],
+["c","G","Ganho de peso acima do recomendado aumenta o risco de:",["Defeitos do tubo neural","Macrossomia, diabetes gestacional, hipertensão e retenção de peso no pós-parto","Bócio neonatal","Hemodiluição excessiva com anemia ferropriva"],1,"O excesso de ganho se associa a desfechos metabólicos e obstétricos desfavoráveis para mãe e bebê."],
+["c","G","Por que se recomenda cautela com suplementos de vitamina A (retinol) em doses elevadas na gestação?",["Reduzem a absorção do ferro","Aumentam a resistência à insulina","Provocam hipocalcemia materna","Podem causar malformações congênitas"],3,"O excesso de vitamina A é teratogênico. Carotenoides de folhosos e frutas não trazem esse risco."],
+["c","G","Qual refeição favorece melhor a absorção do ferro não heme?",["Feijão com arroz e uma xícara de café","Feijão com arroz e suco de laranja","Feijão com queijo","Feijão com arroz e chá-mate"],1,"A vitamina C favorece a absorção do ferro não heme; polifenóis do café e do chá e o cálcio dos lácteos a reduzem."],
+["c","G","A ingestão inadequada de cálcio na gestação relaciona-se principalmente a:",["Defeitos do tubo neural","Anemia megaloblástica","Distúrbios hipertensivos, parto prematuro e prejuízo à mineralização óssea","Bócio neonatal"],2,"O cálcio participa do controle da pressão e da contração uterina, além da mineralização do esqueleto fetal. Metas: cerca de 3 porções de lácteos por dia."],
+["c","G","O iodo é especialmente importante no início da gestação porque:",["Aumenta a absorção do ferro heme","O feto depende do hormônio tireoidiano materno, essencial ao neurodesenvolvimento","Previne a hipertensão gestacional","Regula a glicemia materna"],1,"Nos primeiros meses o feto depende 100% da tireoide materna; a demanda de iodo aumenta na gestação."],
+["c","G","Gestante de 30 semanas, sem hipertensão prévia, apresenta PA de 150/100 mmHg confirmada e proteinúria de 24 h de 400 mg. O diagnóstico mais provável é:",["Hipertensão gestacional","Hipertensão crônica","Eclâmpsia","Pré-eclâmpsia"],3,"Hipertensão após 20 semanas com proteinúria ≥300 mg/24 h define pré-eclâmpsia. Sem proteinúria seria gestacional; com convulsões, eclâmpsia."],
+["c","G","Gestante de 10 semanas tem glicemia de jejum de 98 mg/dL na primeira consulta. Esse resultado indica:",["Normalidade, sem necessidade de reavaliação","Diabetes mellitus franco","Diabetes mellitus gestacional","Necessidade de repetir somente após o parto"],2,"No início do pré-natal, 92–125 mg/dL = DMG; ≥126 = diabetes prévio; <92 = reavaliar entre 24 e 28 semanas."],
+["c","G","Uma agressão nutricional grave na fase de hiperplasia do desenvolvimento fetal tende a:",["Reduzir o tamanho das células, com fácil recuperação","Reduzir o número de células, com efeito mais duradouro","Não ter consequência, pois a placenta compensa","Aumentar o número de adipócitos"],1,"Na hiperplasia a falta de nutrientes reduz o número de células, o que é menos recuperável do que a redução do tamanho na hipertrofia."],
+["c","G","Gestante refere desejo compulsivo de comer terra e gelo. Qual investigação é prioritária?",["Hipervitaminose A","Deficiência de ferro e anemia","Excesso de cálcio","Hipotireoidismo por excesso de iodo"],1,"A picamalácia é multifatorial (emocional, nutricional, cultural), mas se associa à deficiência de ferro e zinco; investigue anemia."],
+["c","G","Qual orientação faz parte da prevenção de infecções alimentares na gestação?",["Evitar carnes cruas ou malpassadas e queijos não pasteurizados","Excluir feijões e folhosos cozidos","Preferir ovos crus por serem mais nutritivos","Consumir leite não pasteurizado por ser natural"],0,"Alimentos crus e não pasteurizados aumentam o risco de toxoplasmose, listeriose e salmonelose."],
+["c","G","Ureia e creatinina séricas dentro da referência de uma mulher não gestante, em gestante de 28 semanas, devem ser interpretadas como:",["Achado esperado, sem necessidade de atenção","Possível redução da função renal, pois a filtração glomerular aumenta e esses valores normalmente caem","Sinal de hemodiluição excessiva","Indicativo de deficiência proteica"],1,"O fluxo renal e a filtração glomerular aumentam na gestação; valores 'normais' de não gestante podem indicar comprometimento."],
+["c","L","Nutriz relata que o leite começa a escorrer quando ouve o choro do bebê. Esse fenômeno reflete a ação principal de qual hormônio?",["Prolactina, que produz o leite","Estrogênio, que desenvolve os ductos","Progesterona, que desenvolve os alvéolos","Ocitocina, que promove a ejeção"],3,"A ocitocina contrai as células ao redor dos alvéolos e responde a estímulos emocionais; a prolactina atua na síntese."],
+["c","L","A orientação de manter mamadas noturnas para sustentar a produção de leite baseia-se em que:",["A ocitocina só é secretada à noite","A progesterona aumenta à noite","O fator inibidor cai durante o sono","A prolactina tem pico noturno e a sucção estimula sua liberação"],3,"A prolactina é estimulada pela sucção e tem pico à noite; ela produz o leite da próxima mamada."],
+["c","L","A apojadura ocorre entre 1 e 4 dias após o parto porque:",["Aumenta a progesterona placentária","Caem progesterona e estrogênio após a saída da placenta, liberando a ação da prolactina","Aumenta o fator inibidor da lactação","O bebê passa a sugar com mais força"],1,"Durante a gestação esses hormônios bloqueiam a secreção; a expulsão da placenta retira o bloqueio."],
+["c","L","Uma mãe passa a espaçar as mamadas e fica com as mamas cheias por muitas horas. O que tende a ocorrer com a produção de leite?",["Aumenta, pelo maior acúmulo","Permanece igual, pois depende só da alimentação materna","Aumenta a ocitocina e, com ela, a produção","Reduz, pelo acúmulo do fator inibidor da lactação e menor estímulo à prolactina"],3,"A lactação funciona por oferta e demanda: leite não retirado reduz a produção."],
+["c","L","Em comparação com o leite maduro, o colostro apresenta:",["Menos proteínas e mais lactose","Mais gordura e menos anticorpos","Mais proteínas e imunoglobulinas (IgA) e menos lactose e gordura","Composição idêntica, mudando só o volume"],2,"O colostro tem foco imunológico: IgA, lactoferrina, vitaminas A e E, com menos lactose e gordura."],
+["c","L","A relação soro:caseína de 60:40 do leite humano maduro, comparada à do leite de vaca (18:82), contribui para:",["Formação de coalho mais denso no estômago","Digestão mais fácil e esvaziamento gástrico mais rápido","Maior teor de proteína total","Maior sobrecarga de solutos renais"],1,"As proteínas do soro são de fácil digestão; a caseína do leite de vaca forma coalho mais denso."],
+["c","L","Por que se orienta esvaziar bem uma mama antes de oferecer a outra?",["O leite inicial é mais rico em proteína","O leite do final da mamada é mais gorduroso e calórico, favorecendo saciedade e ganho de peso","Para reduzir a produção de prolactina","Para evitar excesso de ocitocina"],1,"O leite posterior tem mais gordura. Só se oferece o 2º peito depois que o bebê soltar o 1º."],
+["c","L","Lactente de 4 meses recebe leite materno e chá de camomila. Qual a classificação do aleitamento?",["Exclusivo","Complementado","Predominante","Misto"],2,"Exclusivo: só leite materno. Predominante: leite materno mais água ou bebidas à base de água, como chás."],
+["c","L","Mãe de bebê de 5 meses pergunta se deve iniciar alimentos e água agora, porque 'o leite está fraco'. A orientação correta é:",["Iniciar água e sucos, mantendo o leite","Trocar por fórmula infantil até os 6 meses","Manter o aleitamento exclusivo até os 6 meses, corrigindo a técnica se houver queixa real","Iniciar papas de frutas e cereais a partir de agora"],2,"A recomendação é AME até 6 meses e continuidade, com alimentos complementares, até 2 anos ou mais."],
+["c","L","Qual conjunto descreve uma pega adequada?",["Boca pouco aberta, lábios para dentro e mamilo na ponta da língua","Boca bem aberta, mais aréola coberta pela parte inferior, lábio inferior evertido e queixo tocando a mama","Bochechas encovadas e estalos durante a sucção","Somente o mamilo dentro da boca, com o bebê de lado"],1,"Estalos e bochechas encovadas indicam pega incorreta."],
+["c","L","A causa mais comum de fissuras mamilares é:",["Uso de sutiã de amamentação","Produção excessiva de leite","Amamentação em livre demanda","Pega e/ou posicionamento inadequados"],3,"Corrigir a pega é a principal medida de tratamento e prevenção."],
+["c","L","Nutriz no 4º dia pós-parto com mamas tensas, dolorosas e ingurgitadas. Qual conduta é mais indicada?",["Suspender temporariamente a amamentação","Compressas quentes prolongadas e restrição de líquidos","Ordenhar manualmente o suficiente para amolecer a aréola e manter mamadas frequentes","Amarrar as mamas com faixa apertada"],2,"O esvaziamento é a base do tratamento; a mama tensa dificulta a pega."],
+["c","L","Diante de mastite (mama dolorida, hiperemiada e febre), a orientação sobre a amamentação é:",["Interromper definitivamente até a cura","Manter o esvaziamento da mama afetada, com repouso, analgesia e avaliação médica","Amamentar só na mama sadia por 7 dias","Substituir por fórmula em todas as mamadas"],1,"A estase láctea agrava o quadro; a mastite não contraindica a amamentação."],
+["c","L","Qual situação materna contraindica a amamentação?",["Diabetes mellitus gestacional","Hepatite B com o bebê vacinado e com imunoglobulina","Infecção pelo HIV","Resfriado comum"],2,"No Brasil, HIV e HTLV-1/2 são contraindicações; os demais exemplos não contraindicam."],
+["c","L","Mãe acha que o leite é fraco porque o bebê chora muito e mama várias vezes ao dia. Qual dado indica de forma mais confiável leite insuficiente?",["Choro frequente","Mamadas longas","Fezes esverdeadas","Pouco ganho de peso e urina escassa e concentrada"],3,"Choro, mamadas frequentes e fezes verdes são sinais possíveis, mas não confiáveis."],
+["c","L","Qual orientação é adequada para a alimentação da nutriz?",["Restringir alimentos que causam gases, como feijão","Alimentação variada e hidratação conforme a sede, evitando álcool e tabaco","Jejum para perda rápida de peso","Excluir leite e ovos preventivamente"],1,"Não há alimentos proibidos de rotina; dietas restritivas prejudicam a mãe."],
+["c","L","Qual benefício materno da amamentação decorre da liberação de ocitocina?",["Maior produção de prolactina","Aumento da lactose do leite","Bloqueio da ovulação pela progesterona","Redução do sangramento pós-parto pela contração uterina"],3,"A ocitocina contrai o útero, favorecendo a involução e reduzindo hemorragia."],
+["a","G","Explique a hemodiluição da gestação e como diferenciá-la da anemia ferropriva.","Volume plasmático aumenta cerca de 50% e a massa de hemoglobina cerca de 20%, reduzindo a concentração de Hb (cerca de 20%) e o Ht (cerca de 15%). Na anemia fisiológica VCM e HCM são normais e a ferritina é adequada. Na ferropriva há microcitose/hipocromia e ferritina baixa, exigindo suplementação e orientação alimentar."],
+["a","G","Cite os principais hormônios placentários e suas repercussões nutricionais.","HCG: sustenta a gestação inicial. Progesterona: relaxa o músculo liso (refluxo, constipação, maior absorção) e prepara as mamas. Estrogênio: elasticidade uterina e menor concentração de proteínas séricas. Lactogênio placentário: antagoniza a insulina, poupando glicose ao feto e favorecendo DMG. Hormônios tireoidianos: metabolismo, com dependência do iodo materno."],
+["a","G","Por que a suplementação de folato é enfatizada no início da gestação? Cite fontes alimentares.","O tubo neural fecha nas primeiras semanas, e a deficiência causa defeitos do tubo neural. Recomendação: 600 µg/dia (cerca de 200 µg da dieta e 400 µg sintéticos), iniciando antes da concepção e mantendo ao menos até o fim do 1º trimestre. Fontes: folhosos escuros, leguminosas, fígado, levedo e cereais fortificados."],
+["a","G","Por que a necessidade de ferro aumenta na gestação? Cite fontes e fatores que interferem na absorção.","Aumenta pela expansão da massa eritrocitária e pelo crescimento fetal e placentário (27 mg/dia no 2º e 3º trimestres). Fontes: carnes e fígado (heme); feijões e folhosos (não heme). Vitamina C favorece a absorção; café, chá, cálcio e fitatos reduzem. A deficiência aumenta risco de anemia, prematuridade e baixo peso."],
+["a","G","Explique por que o ganho de peso gestacional deve ser monitorado e quais os riscos do ganho insuficiente e do excessivo.","O ganho reflete o estado nutricional e influencia os desfechos. Insuficiente: restrição de crescimento, baixo peso ao nascer, prematuridade. Excessivo: macrossomia, DMG, hipertensão e retenção de peso pós-parto. A meta depende do IMC pré-gestacional, acompanhada na curva da Caderneta da Gestante; na obesidade o ganho é menor, mas nunca se prescreve perda de peso."],
+["a","G","Descreva orientações nutricionais para náuseas, pirose e constipação na gestação.","Náuseas: fracionar (até 8 refeições), alimentos em temperatura ambiente, gengibre, biscoito salgado ao acordar, evitar gordurosos e odores fortes. Pirose: refeições menores e mais frequentes, mastigar bem, líquidos fora das refeições, evitar deitar logo após comer. Constipação (progesterona reduz o peristaltismo): água, fibras, frutas com casca e bagaço, ameixa e atividade física."],
+["a","G","Diferencie hipertensão crônica, hipertensão gestacional, pré-eclâmpsia e eclâmpsia. Qual o papel do nutricionista?","Crônica: antes da gestação ou antes de 20 semanas. Gestacional: após 20 semanas, sem proteinúria. Pré-eclâmpsia: após 20 semanas com proteinúria (≥300 mg/24 h). Eclâmpsia: convulsões tônico-clônicas. O nutricionista identifica o risco, orienta dieta equilibrada com cálcio adequado, acompanha o ganho de peso e encaminha precocemente."],
+["a","G","Defina diabetes mellitus gestacional, explique sua fisiopatologia e a conduta nutricional conceitual.","É a intolerância a carboidratos que se inicia na gestação. Decorre da resistência à insulina causada por hormônios placentários, como o lactogênio. Diagnóstico: glicemia de jejum de 92–125 mg/dL no início do pré-natal ou TOTG 75 g entre 24 e 28 semanas. Conduta: fracionamento, carboidratos complexos e fibras, evitar açúcares simples, atividade física e monitorização. Risco: macrossomia."],
+["a","L","Descreva as fases da lactogênese e o papel da prolactina e da ocitocina.","Fase I (a partir do 2º trimestre): desenvolvimento de ductos (estrogênio) e alvéolos (progesterona, prolactina); hormônios altos bloqueiam a secreção. Fase II (apojadura, 1–4 dias): a saída da placenta derruba progesterona e estrogênio e libera a prolactina. Fase III (galactopoiese): manutenção por oferta e demanda. Prolactina produz o leite (pico à noite); ocitocina promove a ejeção e contrai o útero; estresse e dor inibem a ocitocina."],
+["a","L","Compare colostro, leite de transição e leite maduro quanto à composição e à importância.","Colostro (até cerca de 7 dias): rico em proteínas, IgA, lactoferrina e vitaminas A e E, com pouca lactose e gordura. Transição (7–14 dias): aumento de lactose, gordura e volume. Maduro: cerca de 71 kcal/100 mL, lactose em torno de 7 g/dL, soro:caseína 60:40 e fatores bioativos. O leite se adapta às necessidades do bebê e é bem digerido."],
+["a","L","Descreva a pega e o posicionamento corretos e as consequências de uma pega inadequada.","Pega: boca bem aberta, mais aréola visível acima, lábio inferior evertido, queixo tocando a mama, sucção lenta e profunda. Posição: bebê de frente, barriga com barriga, cabeça e coluna alinhadas, mãe confortável. Pega inadequada causa fissuras, ingurgitamento, esvaziamento ineficiente, baixo ganho de peso e desmame precoce."],
+["a","L","Justifique o aleitamento exclusivo até os 6 meses e sua continuidade até os 2 anos ou mais, citando benefícios para mãe e bebê.","O leite materno supre as necessidades do bebê até 6 meses; depois segue como fonte de energia, nutrientes e imunidade, junto aos alimentos complementares. Bebê: menos diarreia, infecções respiratórias, alergias e anemia, menor risco de DCNT. Mãe: menos hemorragia pós-parto, retorno mais rápido ao peso, menor risco de câncer de mama e depressão pós-parto, efeito contraceptivo em condições específicas."],
+["a","L","Quais orientações alimentares devem ser dadas à nutriz?","Dieta variada, com aumento moderado de energia e de líquidos conforme a sede; sem restrições de rotina. Evitar álcool e tabaco, moderar cafeína, manter DHA (200 mg/dia) e evitar dietas restritivas. A qualidade do leite é preservada, exceto na desnutrição grave. Observar sinais de deficiências (ferro, B12, vitaminas hidrossolúveis)."],
+["a","L","Explique causa e manejo do ingurgitamento, da fissura e da mastite.","Ingurgitamento: esvaziamento insuficiente na apojadura; ordenha manual para amolecer a aréola e mamadas frequentes. Fissura: pega inadequada; corrigir técnica e proteger o mamilo com o próprio leite. Mastite: estase láctea com ou sem infecção; manter o esvaziamento, repouso, analgesia e avaliação médica. Em todas, não suspender a amamentação."],
+["a","L","Cite contraindicações e situações especiais da amamentação.","Contraindicam: HIV e HTLV-1/2 na mãe, galactosemia no bebê, uso de drogas ilícitas, quimioterapia/radioterapia e alguns medicamentos. Temporárias: lesão herpética na mama e varicela em fase de transmissão. Não contraindicam: hepatite B (bebê vacinado com imunoglobulina), diabetes e resfriado. Em prematuros, prioriza-se o leite da própria mãe."],
+["c","G","Gestante com DUM em 2 de janeiro vem à consulta em 30 de janeiro. Qual a idade gestacional pelo método de dias ÷ 7?",["2 semanas","4 semanas","6 semanas","8 semanas"],1,"Entre 2 e 30 de janeiro são 28 dias; 28 ÷ 7 = 4 semanas."],
+["c","G","A gestante lembra que menstruou \"no meio do mês\", sem saber o dia. Que dia se considera para o cálculo da idade gestacional?",["Dia 5","Dia 10","Dia 15","Dia 25"],2,"Início do mês = dia 5; meio do mês = dia 15; final do mês = dia 25."],
+["c","G","Gestante com IMC pré-gestacional de 27 kg/m². Qual o ganho de peso total recomendado até 40 semanas (Caderneta da Gestante)?",["8 a 12 kg","7 a 9 kg","5 a 7,2 kg","9,7 a 12,2 kg"],1,"IMC de 25 a 29,9 é sobrepeso: ganho de 7 a 9 kg."],
+["c","G","Para calcular o ganho de peso acumulado e o IMC de base na gestação, qual peso se usa?",["O peso da primeira consulta de pré-natal","O peso atual","O peso pré-gestacional (antes de engravidar)","A média dos pesos do último trimestre"],2,"O IMC de base e o ganho acumulado partem do peso ANTES de engravidar."],
+["c","G","Segundo a regra de ouro da RDA, quando se acrescentam 300 kcal ao GET pré-gestacional?",["Desde o 1º trimestre","A partir do 2º trimestre","Somente no 3º trimestre","Somente na lactação"],1,"O acréscimo de 300 kcal da RDA vale a partir do 2º trimestre; o 1º praticamente não exige adicional."],
+["c","G","Pela DRI, qual o acréscimo energético no 1º trimestre?",["+180 kcal","+300 kcal","Nenhum: EER pré-gestacional + 0","+8 kcal × semanas apenas"],2,"A linha do tempo da DRI soma 0 no 1º trimestre; só a partir do 2º entra EER + (8 × IG) + 180."],
+["c","G","Gestante no 2º trimestre, com EER pré-gestacional de 2.000 kcal e 20 semanas. Qual a necessidade pela DRI (EER + 8 × IG + 180)?",["2.180 kcal","2.300 kcal","2.340 kcal","2.480 kcal"],2,"2.000 + (8 × 20 = 160) + 180 = 2.340 kcal."],
+["c","G","Nas Diretrizes 2023, qual deposição de energia se soma ao EER da gestante com obesidade pré-gestacional?",["+300 kcal/dia","+200 kcal/dia","+150 kcal/dia","−50 kcal/dia"],3,"Baixo peso +300; peso normal +200; sobrepeso +150; obesidade −50 kcal/dia."],
+["c","G","Qual a faixa de proteínas (em % do VET) indicada para a gestação?",["5 a 10%","10 a 15%","20 a 30%","35 a 40%"],1,"Proteínas: 10 a 15% do VET, com base de 0,91 g/kg/dia."],
+["c","G","Gestante de 70 kg com meta de proteína de 1,1 g/kg/dia. Qual a meta em gramas e em kcal?",["64 g e 256 kcal","70 g e 280 kcal","77 g e 308 kcal","85 g e 340 kcal"],2,"1,1 × 70 = 77 g; 77 × 4 kcal = 308 kcal."],
+["c","G","Em uma gestante eutrófica, cerca de quanto do ganho total corresponde ao tecido adiposo (reserva energética)?",["0,8 kg","2 kg","3 kg","5 kg"],1,"Distribuição dos 12 kg: bebê 3; adiposo 2; sangue 1,7; útero 1,5; líquido extracelular 1; amniótico 1; placenta 1; mamas 0,8."],
+["c","G","Qual combinação descreve melhor o 3º trimestre do crescimento fetal?",["Hiperplasia lenta","Hiperplasia e hipertrofia com velocidade acelerada","Hipertrofia com velocidade máxima","Apenas formação do tubo neural"],2,"3º trimestre: hipertrofia, velocidade máxima, fetos de cerca de 3000 g na 38ª semana."],
+["c","G","A queixa de constipação intestinal costuma aumentar a partir de qual momento da gestação?",["4ª semana","12ª semana","20ª semana","Somente após o parto"],2,"A progesterona relaxa a musculatura intestinal e reduz o peristaltismo, sobretudo a partir da 20ª semana."],
+["c","G","Gestante de 24 semanas, 28 anos, baixo ativa, EER sem deposição = 2.475 kcal. Peso pré normal. Qual o EER final pelas Diretrizes 2023?",["2.275 kcal","2.475 kcal","2.675 kcal","2.775 kcal"],2,"Peso normal soma +200 kcal de deposição: 2.475 + 200 = 2.675 kcal."],
+["c","L","Qual o custo energético exclusivo da produção de leite de 0 a 6 meses?",["380 kcal/dia","540 kcal/dia","675 kcal/dia","170 kcal/dia"],1,"0 a 6 meses: 540 kcal/dia; 7 a 12 meses: 380 kcal/dia."],
+["c","L","Qual o acréscimo calórico da nutriz no 1º semestre pelo IOM?",["+300 kcal","+400 kcal","+460 kcal","+500 kcal"],3,"IOM: +500 (1º semestre) e +400 (2º). FAO: +675 e +460."],
+["c","L","Qual o menor consumo energético que se deve aceitar para uma nutriz?",["1.200 kcal/dia","1.500 kcal/dia","1.800 kcal/dia","2.200 kcal/dia"],2,"O slide traz como regra de ouro evitar, em qualquer hipótese, consumo inferior a 1.800 kcal/dia."],
+["c","L","Qual o adicional de proteína da nutriz no 2º semestre pós-parto?",["+19 g/dia","+12,5 g/dia","+6 g/dia","+25 g/dia"],1,"+19 g/dia no 1º semestre e +12,5 g/dia no 2º."],
+["c","L","Em relação à cafeína na lactação, a orientação é:",["Proibir totalmente","Até 300 mg/dia (cerca de 2 xícaras)","Até 1.000 mg/dia","Sem limite"],1,"O excesso de cafeína pode reduzir o teor de ferro do leite materno."],
+["c","L","Qual a conduta preconizada para vitamina K no recém-nascido amamentado?",["Nenhuma, o leite supre","1 mg por via intramuscular nas primeiras 6 horas de vida","Via oral aos 30 dias","10 mg no primeiro mês"],1,"Todo recém-nascido deve receber 1 mg de vitamina K intramuscular nas primeiras 6 horas."],
+["c","L","Nutriz com caroço doloroso e localizado na mama e ponto branco no mamilo. O quadro mais provável é:",["Ingurgitamento","Candidíase","Ducto obstruído","Fissura por pega correta"],2,"Bloqueio ductal: caroço sensível localizado e ponto branco; o foco é a desobstrução."],
+["c","L","Mamas globosas, brilhantes, mamilos achatados e leite que não flui, no 4º dia pós-parto. Isso sugere:",["Ingurgitamento mamário","Bloqueio ductal","Trauma mamilar isolado","Galactosemia"],0,"Ingurgitamento: retenção de leite e vascularização aumentada. O manejo é massagem e esvaziamento total."],
+["c","L","Mãe com dor em queimação nos mamilos durante e após as mamadas e bebê com placas brancas na boca. A conduta é:",["Suspender a amamentação definitivamente","Tratar mãe e bebê ao mesmo tempo","Tratar somente a mãe","Tratar somente o bebê"],1,"Sugere candidíase: o fungo está no mamilo e na boca do bebê, então se tratam os dois ao mesmo tempo. Em geral a amamentação é mantida."],
+["c","L","Qual das opções NÃO é contraindicação absoluta da amamentação segundo o slide?",["Galactosemia do lactente","Infecção materna pelo HIV","Quimioterapia ativa","Mastite"],3,"A mastite exige manter o esvaziamento da mama; não contraindica a amamentação."],
+["c","L","Em um processo de relactação bem-sucedido, o fluxo consistente de leite costuma aparecer em:",["1 a 2 dias","12 a 14 dias","40 dias","Somente após 3 meses"],1,"Início do estímulo; fluxo consistente em 12 a 14 dias; produção estabelecida na 3ª a 4ª semana."],
+["c","L","No método da sonda (relactador), o bebê:",["Recebe leite só pela sonda, sem sugar","Suga o seio e recebe leite do frasco pela sonda ao mesmo tempo","Recebe leite só no copinho","Suga uma chupeta para estimular"],1,"A sonda fixada junto ao mamilo permite estimular a produção e complementar a nutrição simultaneamente."],
+["c","L","Para uma nutriz com IMC <18,5 kg/m², a perda de peso:",["É recomendada em 1 kg/mês","Não é recomendada","É recomendada, desde que rápida","Depende só do desejo da mãe"],1,"Em baixo peso a perda não é recomendada; em eutrofia mantém-se na faixa de eutrofia."],
+["c","L","Qual a mobilização média de energia da reserva de gordura materna na amamentação exclusiva (0–6 meses)?",["20 a 40 kcal/dia","140 a 170 kcal/dia","300 a 400 kcal/dia","700 kcal/dia"],1,"Esse déficit natural explica a perda de cerca de 0,8 kg/mês."],
+["c","I","Segundo o slide, a infância pela OMS compreende o período:",["Do nascimento aos 2 anos","Do nascimento aos 9 anos","De 1 a 12 anos","Dos 3 aos 6 anos"],1,"Segundo a OMS, a infância vai do nascimento até os 9 anos de idade."],
+["c","I","Qual o ganho de crescimento típico do pré-escolar (3 a 6 anos)?",["6 a 8 kg/ano","2 a 3 kg/ano e 5 a 7 cm/ano","10 cm/ano","Igual ao do lactente"],1,"O ritmo de crescimento cai bastante em relação ao lactente."],
+["c","I","Qual equação de GEB usa peso e estatura e é considerada mais precisa por refletir o crescimento linear?",["Equação da OMS","Schofield","Harris-Benedict para adultos","Regra de bolso de 25 kcal/kg"],1,"A OMS usa só o peso; Schofield usa peso e estatura."],
+["c","I","Menina de 6 anos, GEB 949 kcal e FA médio de 1,41. Qual o GET?",["≈ 670 kcal","≈ 1.338 kcal","≈ 1.700 kcal","≈ 2.000 kcal"],1,"GET = GEB × FA = 949 × 1,41 ≈ 1.338 kcal."],
+["c","I","Qual a faixa de lipídios recomendada para crianças de 4 a 18 anos?",["30 a 40%","25 a 35%","10 a 20%","45 a 65%"],1,"Lipídios caem de 30–40% (1–3 anos) para 25–35% (4–18 anos), dando espaço à proteína."],
+["c","I","Sobre as necessidades proteicas da criança, é correto afirmar:",["A necessidade relativa (g/kg) e a absoluta (g/dia) sobem juntas","A relativa cai e a absoluta sobe com a idade","As duas diminuem com a idade","As duas ficam constantes"],1,"1 a 3 anos: cerca de 1,05–1,2 g/kg e 13 g/dia; 14 a 18 anos: 0,85 g/kg e 46–52 g/dia."],
+["c","I","Na profilaxia de ferro em lactentes saudáveis (SBP), entre os dois ciclos de 3 meses há:",["Nenhuma pausa","Pausa de 3 meses","Pausa de 1 mês","Troca por vitamina D"],1,"Dois ciclos ativos de 3 meses, obrigatoriamente intercalados por pausa de 3 meses."],
+["c","I","Prematuro de 1.200 g. Qual a dose de ferro a partir dos 30 dias de vida?",["2 mg/kg/dia","3 mg/kg/dia","4 mg/kg/dia","1 mg/kg/dia"],1,"1.500–2.500 g: 2; 1.000–1.500 g: 3; <1.000 g: 4 mg/kg/dia."],
+["c","I","Qual a suplementação de vitamina D do lactente, da 1ª semana até 1 ano?",["200 UI/dia","400 UI/dia","600 UI/dia","1.000 UI/dia"],1,"400 UI/dia até 1 ano; 600 UI/dia de 1 a 2 anos."],
+["c","I","Vitamina A em criança de 12 a 59 meses, conforme o slide:",["100.000 UI a cada 6 meses","200.000 UI a cada 6 meses","400 UI/dia","600 UI/dia"],1,"6 a 11 meses: 100.000 UI; 12 a 59 meses: 200.000 UI, a cada 6 meses."],
+["c","I","No cálculo do EER para meninas de 9 a 18 anos, o acréscimo final é de:",["20 kcal","25 kcal","180 kcal","0 kcal"],1,"3 a 8 anos: +20 kcal; 9 a 18 anos: +25 kcal."],
+["c","I","Qual a recomendação diária de cálcio para a criança de 9 a 13 anos?",["500 mg","800 mg","1.000 mg","1.300 mg"],3,"1–3 anos: 500 mg; 4–8: 800 mg; 9–13: 1.300 mg."],
+["c","E","Na rotina de exames, qual a principal finalidade da primeira coleta de sangue aos 1 ano de idade?",["Dosar colesterol","Checar anemia e estoques de ferro","Avaliar função renal","Rastrear diabetes tipo 2"],1,"Aos 1 ano o foco é anemia e ferro; o perfil lipídico entra a partir dos 10 anos."],
+["c","E","A partir de qual idade se solicita perfil lipídico na rotina, mesmo sem obesidade?",["2 anos","5 anos","10 anos","18 anos"],2,"O perfil lipídico entra a partir dos 10 anos, independentemente de obesidade."],
+["c","E","Qual lipoproteína é conhecida como colesterol ruim e se acumula nas artérias formando placas?",["HDL","LDL","Quilomícron","Apenas o colesterol total"],1,"O LDL leva colesterol às células e, em excesso, causa aterosclerose; o HDL faz o caminho inverso."],
+["c","E","Criança de 8 anos com triglicerídeos de 90 mg/dL em jejum. Em relação à meta:",["Está desejável","Está acima do desejável (<75 em 0–9 anos)","Está abaixo do desejável","Não se avalia nessa idade"],1,"Meta de TG em jejum: <75 mg/dL (0–9 anos) e <90 (10–19 anos)."],
+["c","E","Criança com glicemia de jejum de 105 mg/dL (8 h de jejum). A classificação é:",["Normal","Pré-diabetes","Diabetes","Hipoglicemia"],1,"70–99 normal; 100–125 pré-diabetes; ≥126 diabetes."],
+["c","E","Qual exame reflete a glicemia média dos últimos 2 a 3 meses?",["Glicemia de jejum","TOTG","Hemoglobina glicada","Glicemia pós-prandial isolada"],2,"A HbA1c dá o histórico a longo prazo e não precisa de jejum."],
+["c","E","Gestante de 26 semanas com glicemia de jejum de 95 mg/dL no TOTG 75 g. O resultado:",["É normal","Já fecha o diagnóstico de DMG, pois basta um valor ≥92","Exige repetir após o parto","Indica diabetes prévio"],1,"No TOTG, jejum ≥92, 1 h ≥180 e 2 h ≥153: basta um valor."],
+["c","E","Exame com VCM baixo, HCM baixo, RDW alto e ferritina baixa sugere:",["Hemodiluição fisiológica","Anemia ferropriva","Anemia megaloblástica","Policitemia"],1,"Microcitose e hipocromia com ferritina baixa = ferropriva. Na hemodiluição os índices são normais."],
+["c","E","Gestante no 3º trimestre com hemoglobina de 10,8 g/dL. Pelos pontos de corte da SBP:",["Não tem anemia","Tem anemia (<11,0 no 3º tri)","O corte do 3º trimestre é 10,5","Não há ponto de corte para gestantes"],1,"1º e 3º trimestres <11,0 g/dL; 2º trimestre <10,5 g/dL."],
+["c","E","Saturação de transferrina de 12% em uma criança. A interpretação é:",["Normal","Sobrecarga de ferro","Possível deficiência de ferro (<20%)","Excesso de transferrina funcional"],2,"Abaixo de 20% sugere deficiência; acima de 50%, sobrecarga."],
+["c","E","Na depleção dos estoques (estágio 1 do ferro), esperam-se:",["Ferritina baixa e demais parâmetros normais","Ferritina normal e anemia grave","Hb baixa e VCM baixo","Saturação baixa e TIBC alta"],0,"A ferritina cai primeiro; ferro sérico, TIBC, saturação e morfologia seguem normais."],
+["c","E","Vitamina D de 18 ng/mL, segundo a SBP, é classificada como:",["Ideal","Suficiente","Insuficiente","Deficiente"],3,"Abaixo de 20 = deficiente; 21–29 = insuficiente; 40–60 = ideal."],
+["c","E","Criança de 4 anos com infecção ativa e ferritina de 20 mcg/L. Pelos pontos de corte:",["Não há deficiência","Há deficiência (<30 com inflamação)","Só há deficiência abaixo de 12","A ferritina não se interpreta em crianças"],1,"Com inflamação, o corte sobe para <30 mcg/L (até 5 anos) e <70 (acima)."],
+["c","E","Qual exame do pré-natal deve ser repetido no 3º trimestre?",["Glicemia pós-parto","Sífilis e HIV","Apenas tipagem sanguínea","Colesterol total"],1,"Sífilis e HIV são repetidos na gestação, sobretudo no 3º trimestre."],
+["c","E","Qual a utilidade do antibiograma na urocultura da gestante?",["Medir a glicose urinária","Guiar a escolha do antibiótico","Detectar proteinúria","Estimar a idade gestacional"],1,"A urocultura identifica a bactéria; o antibiograma indica o antibiótico adequado."],
+["c","E","Qual é o significado de um CHCM baixo?",["Hemácias pálidas (hipocrômicas)","Hemácias muito grandes","Excesso de plaquetas","Aumento de leucócitos"],0,"CHCM mede a concentração de hemoglobina em relação ao volume; baixo = hipocromia."],
+["a","G","Explique como se calcula a idade gestacional pela DUM e o que fazer quando o dia da menstruação é desconhecido.","Conta-se o número de dias entre a DUM e a data da consulta e divide-se por 7: o resultado são as semanas. Se o dia exato é desconhecido, considera-se dia 5 para menstruação no início do mês, dia 15 no meio e dia 25 no final, e repete-se a mesma conta."],
+["a","G","Descreva o passo a passo do monitoramento do ganho de peso da gestante e os valores de ganho total por faixa de IMC.","Calcula-se o IMC com o peso pré-gestacional, classifica-se (baixo peso, eutrofia, sobrepeso, obesidade), calcula-se o ganho (peso atual − peso pré) e marca-se no gráfico específico da Caderneta. Ganho total até 40 semanas: baixo peso 9,7–12,2 kg; eutrofia 8–12; sobrepeso 7–9; obesidade 5–7,2. Não se prescreve perda de peso."],
+["a","G","Compare os métodos RDA, DRI e Diretrizes 2023 para calcular a energia da gestante.","RDA: GET = TMB × FA e +300 kcal a partir do 2º trimestre. DRI: EER pré-gestacional (1º tri sem acréscimo) e, no 2º/3º, EER + (8 × IG em semanas) + 180. Diretrizes 2023: equação do EER por nível de atividade (inativo, baixo ativo, ativo, muito ativo) com idade, altura, peso e semanas, somando a deposição de energia (+300 baixo peso, +200 normal, +150 sobrepeso, −50 obesidade)."],
+["a","G","Resolva em palavras: como se distribui a energia e os macronutrientes de uma gestante com EER de 2.675 kcal, peso 66 kg, 55% de carboidratos e 1,1 g/kg de proteína?","Carboidratos: 55% de 2.675 = 1.471 kcal ÷ 4 = 367,8 g. Proteínas: 1,1 × 66 = 72,6 g = 290 kcal (10,9% do VET). Lipídios: o restante, 34,1% = 912 kcal ÷ 9 ≈ 101 g. Depois divide-se por refeição (25% café, 5% lanches, 35% almoço, 25% jantar)."],
+["a","L","Explique como calcular o VET da nutriz pelos métodos FAO e DRI e quais acréscimos usar em cada semestre.","FAO: (TMB × NAF) + adicional da lactação − energia para perda de peso; acréscimo de +675 kcal (1º semestre) e +460 (2º). DRI: EER pré-gestacional + necessidade para produção − perda de peso; acréscimo IOM de +500 e +400 kcal. No 1º semestre usa-se ainda reserva materna de ~170 kcal. Proteína: +19 g e +12,5 g/dia. Nunca abaixo de 1.800 kcal/dia."],
+["a","L","Diferencie ingurgitamento, trauma mamilar, ducto obstruído e mastite quanto a sinais, causa e manejo.","Ingurgitamento: inchaço global, pele brilhante, mamilo achatado; retenção de leite; massagem e esvaziamento total. Trauma mamilar: dor e fissura; pega incorreta; corrigir a pega e usar o próprio leite para cicatrizar. Ducto obstruído: caroço sensível e ponto branco; drenagem inadequada; desobstrução por sucção ou ordenha. Mastite: mama vermelha, quente e dolorosa, com febre; estase láctea com ou sem infecção; manter esvaziamento, repouso, analgesia e avaliação médica."],
+["a","L","O que é relactação e lactação adotiva? Descreva os dois métodos e os fatores de sucesso.","Relactação restabelece a produção após suspensão; lactação adotiva induz a produção em mulher que adotou. Métodos: copo/colher (sucção seca de 5–10 min e depois complemento com leite ordenhado) e sonda/relactador junto ao mamilo. Fluxo consistente em 12–14 dias e produção estabelecida na 3ª–4ª semana. Fatores: bebê mais novo, menor tempo de interrupção, motivação, rede de apoio e paciência."],
+["a","L","Explique a candidíase mamária e a conduta, e liste as contraindicações absolutas da amamentação.","Candidíase: fungo no mamilo e na boca do bebê, com dor em queimação nas mamadas; trata-se mãe e bebê ao mesmo tempo. Contraindicações absolutas: galactosemia do lactente, HIV materno, quimioterapia/radioterapia ativas e fármacos incompatíveis (no Brasil também HTLV-1/2)."],
+["a","I","Descreva o passo a passo para calcular as necessidades energéticas e de macronutrientes de uma criança.","Passo 1: GEB (OMS ou Schofield) e GET = GEB × FA. Passo 2: refinar com o EER pediátrico por sexo e idade. Passo 3: distribuir macros (CHO 45–65%; lipídios 30–40% até 3 anos e 25–35% de 4 a 18; proteína 5–20% e 10–30%). Passo 4: ajustar micronutrientes (IOM/DRI), como cálcio e ferro."],
+["a","I","Explique o paradoxo da necessidade proteica na infância.","A necessidade relativa (g/kg/dia) cai com a idade (cerca de 1,05–1,2 g/kg aos 1–3 anos, 0,95 aos 4–8 e 0,85 aos 14–18), enquanto a necessidade absoluta (g/dia) sobe (13, 19, 34 e 46–52 g/dia), porque a criança cresce e pesa mais. A proteína deve representar em média 12% a 15% do VET."],
+["a","I","Descreva o protocolo de suplementação de ferro, vitamina A e D recomendado pela SBP para crianças.","Ferro (saudáveis a termo): 10–12,5 mg/dia de ferro elementar em dois ciclos de 3 meses com pausa de 3 meses entre eles, até 24 meses. Prematuros: início aos 30 dias, 2, 3 ou 4 mg/kg/dia conforme o peso e depois 1 mg/kg/dia. Vitamina D: 400 UI/dia até 1 ano e 600 UI/dia de 1 a 2 anos. Vitamina A: 100.000 UI (6–11 meses) e 200.000 UI (12–59 meses) a cada 6 meses."],
+["a","E","Monte a linha do tempo dos exames do pré-natal por trimestre.","1º trimestre: hemograma, ABO/Rh, Coombs, glicemia de jejum, sífilis, HIV, hepatites, toxoplasmose, EAS e urocultura. 2º trimestre: TOTG 75 g entre 24 e 28 semanas, toxoplasmose em suscetíveis e Coombs em Rh negativo. 3º trimestre: hemograma, repetição de sífilis e HIV, EAS/urocultura e cultura para estreptococo B (35–37 semanas)."],
+["a","E","Interprete o perfil do ferro e descreva os três estágios da deficiência.","Estágio 1 (depleção): ferritina baixa, demais normais. Estágio 2 (deficiência de ferro): ferritina e ferro sérico baixos, TIBC/CTLF alta e saturação baixa, sem anemia. Estágio 3 (anemia ferropriva): além disso, Hb baixa com VCM baixo (microcitose), HCM baixo (hipocromia) e RDW alto. Saturação <20% indica deficiência."],
+["a","E","Explique os índices VCM, HCM, CHCM e RDW e como diferenciar hemodiluição fisiológica de anemia ferropriva.","VCM = tamanho das hemácias; HCM = hemoglobina por hemácia; CHCM = concentração de hemoglobina; RDW = variação do tamanho. Na hemodiluição da gestação, a Hb cai mas VCM e HCM são normais e a ferritina é adequada. Na ferropriva há microcitose, hipocromia, RDW alto e ferritina baixa."],
+["a","E","Compare os exames do perfil glicídico (jejum, TOTG e HbA1c) e cite os pontos de corte do DMG e da criança.","Jejum mede a glicose após ≥8 h sem comer; TOTG avalia a resposta a uma carga de açúcar; HbA1c é a média de 2–3 meses e dispensa jejum. DMG: jejum 92–125; TOTG 75 g com jejum ≥92, 1 h ≥180, 2 h ≥153 (basta um). Criança: jejum 70–99 normal, 100–125 pré-diabetes, ≥126 diabetes; HbA1c <5,7%, 5,7–6,4% e ≥6,5%."],
+["a","E","Cite os valores desejáveis do perfil lipídico em crianças de 2 a 19 anos e explique LDL, HDL, VLDL e triglicerídeos.","CT <170 mg/dL; LDL <110; HDL >45; TG <75 (0–9 anos) e <90 (10–19) em jejum. LDL leva colesterol às células e forma placas; HDL recolhe o excesso e leva ao fígado; VLDL carrega principalmente triglicerídeos; triglicerídeos são a principal reserva de energia e, em excesso, ligam-se a ganho de peso, diabetes e risco cardiovascular."]
+,
+["c","L","Lactente de 8 meses recebe leite materno e papa de frutas. Qual a classificação do aleitamento?",["Exclusivo","Predominante","Complementado","Misto"],2,"Complementado: leite materno mais alimentos sólidos ou semissólidos. Misto é leite materno mais outros leites."],
+["c","L","Lactente de 3 meses recebe leite materno e fórmula infantil. O tipo de aleitamento é:",["Exclusivo","Predominante","Complementado","Misto"],3,"Misto (ou parcial): leite materno mais outros leites."],
+["c","L","Qual situação é compatível com o aleitamento materno exclusivo?",["Leite materno ordenhado oferecido no copinho","Leite materno e chá de erva-doce","Leite materno e água entre as mamadas","Leite materno e papa de frutas"],0,"No exclusivo só entra leite materno, direto ou ordenhado, sem outros líquidos ou sólidos."],
+["c","L","Sobre a candidíase mamária, é correto afirmar:",["É causada por bactéria e trata-se só a mãe","É causada por fungo e se tratam mãe e bebê ao mesmo tempo","Contraindica definitivamente a amamentação","Resolve-se só corrigindo a pega"],1,"O fungo (Candida) está no mamilo e na boca do bebê; por isso os dois são tratados juntos."],
+["c","L","Nutriz com dor em queimação nos mamilos durante e depois das mamadas, mamilo rosado e brilhante, mesmo com pega correta. O quadro mais sugestivo é:",["Ingurgitamento","Candidíase mamária","Ducto obstruído","Fissura por pega inadequada"],1,"Dor em queimação mantida após a mamada, com pega adequada e bebê com sapinho, sugere candidíase."],
+["c","L","Diante de mastite, qual conduta NÃO é indicada?",["Manter o esvaziamento da mama","Repouso e analgesia","Avaliação médica","Suspender a amamentação até a cura"],3,"A estase láctea agrava a mastite; o esvaziamento é a ação crítica."],
+["c","L","Mãe com hepatite B, cujo bebê recebeu vacina e imunoglobulina ao nascer. A amamentação:",["É contraindicada","É permitida","Só é permitida após 6 meses","Só com fórmula associada"],1,"Hepatite B não contraindica quando o bebê é vacinado e recebe imunoglobulina."],
+["c","L","Nutriz com lesão herpética na mama. A orientação é:",["Suspender definitivamente toda a amamentação","Não amamentar nessa mama enquanto houver lesão","Amamentar normalmente nas duas mamas","Aplicar só compressa quente e amamentar"],1,"Herpes na mama contraindica temporariamente a amamentação naquela mama."],
+["c","L","Nutriz no 1º semestre, EER pré-gestacional de 1.900 kcal, método IOM (+500 kcal), com 200 kcal descontadas para perda de peso. Qual o VET?",["2.200 kcal","2.400 kcal","2.600 kcal","1.700 kcal"],0,"1.900 + 500 − 200 = 2.200 kcal (acima do piso de 1.800)."],
+["c","L","Nutriz de 1º semestre com peso desejável de 60 kg. Qual a meta proteica (1,1 g/kg + acréscimo do semestre)?",["66 g/dia","78,5 g/dia","85 g/dia","91 g/dia"],2,"1,1 × 60 = 66 g, mais 19 g no 1º semestre = 85 g/dia."],
+["c","L","Nutriz no 2º semestre, gasto energético de 2.100 kcal pelo método FAO (acréscimo de +460 kcal), sem perda de peso. Qual o VET?",["2.100 kcal","2.460 kcal","2.560 kcal","2.775 kcal"],2,"2.100 + 460 = 2.560 kcal."],
+["c","G","TOTG 75 g às 26 semanas com jejum 90, 1 h 185 e 2 h 140 mg/dL. O diagnóstico é:",["Normal","DMG, pois a 1ª hora é ≥180","DMG apenas se dois valores estiverem alterados","Diabetes prévio"],1,"Basta um valor alterado: 1 hora ≥180 já fecha DMG."],
+["c","G","Glicemia de jejum de 128 mg/dL na 1ª consulta, com 10 semanas. A classificação é:",["Normal","DMG","Diabetes mellitus (≥126)","Reavaliar só às 28 semanas"],2,"No início do pré-natal, ≥126 mg/dL indica diabetes prévio; 92–125 é DMG."],
+["c","G","Glicemia de jejum de 85 mg/dL às 12 semanas. A conduta é:",["Diagnosticar DMG","Diagnosticar diabetes","Reavaliar entre 24 e 28 semanas com TOTG 75 g","Dispensar qualquer reavaliação"],2,"Jejum <92 no início do pré-natal: segue-se o rastreamento com TOTG 75 g entre 24 e 28 semanas."],
+["c","G","Qual risco para o bebê está associado ao DMG mal controlado?",["Baixo peso por restrição de glicose","Macrossomia","Defeito de tubo neural isolado","Hipoplasia do esmalte"],1,"O excesso de glicose materna favorece o crescimento fetal excessivo (macrossomia)."],
+["c","G","Qual conduta nutricional faz parte do manejo do DMG?",["Jejum prolongado entre as refeições","Fracionamento, carboidratos complexos e fibras, evitando açúcares simples","Dieta muito baixa em calorias para perder peso","Excluir todos os carboidratos"],1,"Fracionar, priorizar carboidratos complexos e fibras, atividade física e monitorização; sem perda de peso."],
+["c","G","Qual afirmação sobre o 1º trimestre está correta?",["Exige acréscimo de 300 kcal pela DRI","Há hiperplasia lenta e, pela DRI, sem acréscimo de energia","É a fase de maior ganho de peso","É a fase de hipertrofia máxima"],1,"1º trimestre: hiperplasia lenta e EER pré-gestacional sem acréscimo; o maior ganho ocorre no 2º e 3º."],
+["c","G","O que representa o marco das 28 semanas?",["Fim da formação do tubo neural","Ponto crítico com consequências imediatas e futuras para mãe e feto","Início da apojadura","Momento do rastreio de HIV apenas"],1,"Nos 2º e 3º trimestres o meio externo passa a influenciar diretamente o feto; 28 semanas é um marco crítico."],
+["c","G","Qual exame avalia exposição prévia e possível infecção aguda recente por toxoplasmose na gestante?",["Apenas hemograma","IgG e IgM","VDRL","HBsAg"],1,"Toxoplasmose: sorologia IgG e IgM."],
+["c","G","Por que a infecção urinária na gestação preocupa?",["Reduz a absorção de ferro","Aumenta o risco de pielonefrite e parto prematuro","Causa defeitos do tubo neural","Provoca diabetes gestacional"],1,"EAS e urocultura rastreiam bacteriúria, e o antibiograma orienta o tratamento."],
+["c","G","Qual cuidado alimentar previne listeriose e toxoplasmose na gestação?",["Consumir queijos não pasteurizados","Evitar carnes cruas ou malpassadas e queijos não pasteurizados","Preferir ovos crus","Cortar leite pasteurizado"],1,"Alimentos crus e não pasteurizados aumentam o risco de toxoplasmose, listeriose e salmonelose."],
+["c","G","DUM em 10 de setembro e consulta em 5 de novembro (56 dias). Qual a idade gestacional?",["6 semanas","7 semanas","8 semanas","9 semanas"],2,"56 ÷ 7 = 8 semanas."],
+["c","G","Gestante pesava 54 kg antes de engravidar e mede 1,60 m. Qual o IMC pré-gestacional e a classificação?",["19,5 (eutrofia)","21,1 (eutrofia)","25,6 (sobrepeso)","16,9 (baixo peso)"],1,"54 ÷ (1,60 × 1,60) = 54 ÷ 2,56 ≈ 21,1 kg/m²: eutrofia."],
+["c","G","Gestante no 2º trimestre, TMB de 1.400 kcal, FA de 1,56 (RDA). Qual a necessidade energética com o acréscimo da RDA?",["2.184 kcal","2.484 kcal","2.800 kcal","1.700 kcal"],1,"GET = 1.400 × 1,56 = 2.184; + 300 kcal a partir do 2º trimestre = 2.484 kcal."],
+["c","E","No TOTG 75 g da gestante, qual valor de 2 horas fecha o diagnóstico de DMG?",["≥126 mg/dL","≥140 mg/dL","≥153 mg/dL","≥200 mg/dL"],2,"Pontos de corte: jejum ≥92, 1 h ≥180 e 2 h ≥153 mg/dL."],
+["c","E","Criança com HbA1c de 5,9%. A classificação é:",["Normal","Pré-diabetes","Diabetes","Hipoglicemia"],1,"HbA1c <5,7% normal; 5,7–6,4% pré-diabetes; ≥6,5% diabetes."],
+["c","E","Criança com glicemia 2 h após a refeição de 210 mg/dL. A classificação é:",["Normal","Pré-diabetes","Diabetes (≥200)","Inconclusiva"],2,"Pós-prandial: até 140 normal; 140–199 pré-diabetes; ≥200 diabetes."],
+["c","E","Qual exame do perfil glicídico não exige jejum?",["Glicemia de jejum","TOTG","Hemoglobina glicada","Nenhum deles"],2,"A hemoglobina glicada é coleta simples e reflete os últimos 2 a 3 meses."],
+["c","E","VCM aumentado nos exames indica, em geral:",["Hemácias pequenas","Hemácias grandes (macrocitose)","Hemácias pálidas","Excesso de plaquetas"],1,"VCM mede o tamanho médio; baixo = microcitose, alto = macrocitose."],
+["c","E","O que mede o HCM?",["O tamanho médio das hemácias","A quantidade média de hemoglobina em cada hemácia","A variação do tamanho das hemácias","O percentual de leucócitos"],1,"HCM é a hemoglobina corpuscular média; baixo indica hipocromia."],
+["c","E","RDW elevado indica:",["Hemácias de tamanhos muito diferentes","Hemoglobina normal","Excesso de ferro","Redução de plaquetas"],0,"O RDW mede a variação do tamanho das hemácias e pode ser sinal precoce de alteração."],
+["c","E","No estágio 2 da deficiência de ferro (deficiência de ferro sem anemia), espera-se:",["Ferritina normal e VCM baixo","Ferritina e ferro sérico baixos, TIBC alta e saturação baixa, morfologia ainda normal","Hb muito baixa e microcitose","Todos os exames normais"],1,"No estágio 3 aparecem Hb baixa, VCM e HCM baixos e RDW alto."],
+["c","E","Na deficiência de ferro, a transferrina/CTLF tende a:",["Diminuir","Aumentar, para captar mais ferro","Ficar sempre igual","Zerar"],1,"Quando falta ferro o corpo produz mais transferrina; a capacidade de ligação sobe."],
+["c","E","Criança de 7 anos, sem inflamação, com ferritina de 13 mcg/L. A interpretação é:",["Normal","Deficiência de ferro (<15)","Sobrecarga de ferro","Só se avalia com ferro sérico"],1,"Acima de 5 anos o corte da ferritina é <15 mcg/L (paciente estável)."],
+["c","E","Criança de 3 anos com infecção e ferritina de 25 mcg/L. A interpretação é:",["Normal","Deficiência (<30 em inflamação)","Sobrecarga","Anemia ferropriva confirmada"],1,"Com inflamação, o corte sobe para <30 mcg/L até 5 anos e <70 acima."],
+["c","E","Pré-escolar de 3 anos com hemoglobina de 10,8 g/dL. Pelos pontos de corte da SBP:",["Não tem anemia","Tem anemia (<11,0 g/dL)","O corte é <12,0","Só há anemia abaixo de 10,0"],1,"Pré-escolares (24 a 59 meses): anemia se Hb <11,0 g/dL."],
+["c","E","Gestante no 2º trimestre com hemoglobina de 11,2 g/dL. Pelos pontos de corte:",["Anemia","Sem anemia (corte do 2º trimestre <10,5)","Anemia grave","Só se avalia no 3º trimestre"],1,"2º trimestre: anemia se <10,5 g/dL; 1º e 3º: <11,0."],
+["c","E","Vitamina D de 25 ng/mL, segundo a SBP, é:",["Deficiente","Insuficiente (21 a 29)","Ideal","Tóxica"],1,"Deficiente <20; insuficiente 21–29; ideal 40–60 ng/mL."],
+["c","E","Criança de 11 anos com LDL de 125 mg/dL. Em relação à meta:",["Está desejável (<110)","Está acima do desejável (<110)","Está abaixo do ideal","Não se avalia LDL em crianças"],1,"Meta de LDL-c de 2 a 19 anos: <110 mg/dL."],
+["c","E","Adolescente com HDL de 40 mg/dL. Em relação à meta:",["Está desejável (>45)","Está abaixo do desejável (>45)","Está elevado demais","Não há meta de HDL"],1,"HDL desejável acima de 45 mg/dL; é o colesterol protetor."],
+["c","E","Saturação da transferrina de 55% sugere:",["Deficiência de ferro","Sobrecarga de ferro (>50%)","Normalidade","Anemia megaloblástica"],1,"Normal 15–50%; <20% deficiência; >50% sobrecarga."],
+["c","E","Na urina tipo 1 (EAS) da gestante, a presença de proteínas alerta para:",["Deficiência de ferro","Possível síndrome hipertensiva (investigar pré-eclâmpsia)","Hipotireoidismo","Excesso de vitamina A"],1,"Proteinúria exige investigação de síndromes hipertensivas."],
+["c","I","Quando se inicia a introdução alimentar do lactente em aleitamento materno?",["Aos 3 meses","Aos 4 meses","Aos 6 meses completos","Aos 12 meses"],2,"AME até 6 meses; depois alimentos complementares mantendo o leite materno."],
+["c","I","Qual alimento deve ser evitado antes de 1 ano de idade?",["Feijão amassado","Mel","Fruta amassada","Carne desfiada"],1,"O mel antes de 1 ano traz risco de botulismo."],
+["c","I","Para melhorar a absorção do ferro do feijão na papa do bebê, deve-se associar:",["Café","Chá","Fonte de vitamina C (como fruta cítrica)","Leite de vaca em grande volume"],2,"Vitamina C favorece o ferro não heme; polifenóis e cálcio reduzem a absorção."],
+["c","I","Qual a textura inicial recomendada na introdução alimentar?",["Líquida e coada","Amassada, evoluindo para pedaços","Somente papa batida no liquidificador","Apenas ultraprocessados em pó"],1,"Amassar os alimentos e avançar de textura progressivamente."],
+["c","I","Criança com GEB de 1.000 kcal e FA de 1,5. Qual o GET?",["1.000 kcal","1.150 kcal","1.500 kcal","2.500 kcal"],2,"GET = GEB × FA = 1.000 × 1,5 = 1.500 kcal."],
+["c","I","Menino de 4 anos, 16 kg. Qual o GEB pela equação da OMS (22,7 × P + 495)?",["≈ 770 kcal","≈ 858 kcal","≈ 950 kcal","≈ 1.100 kcal"],1,"22,7 × 16 + 495 = 363,2 + 495 ≈ 858 kcal."],
+["c","I","Criança de 5 anos com GET de 1.500 kcal. Qual a faixa de lipídios (25 a 35%) em kcal?",["150 a 300","300 a 450","375 a 525","600 a 750"],2,"25% de 1.500 = 375; 35% = 525 kcal."],
+["c","I","Prematuro com 900 g (<1.000 g), após os 30 dias de vida. Qual a dose de ferro (4 mg/kg/dia)?",["0,9 mg/dia","2,7 mg/dia","3,6 mg/dia","4,5 mg/dia"],2,"4 mg/kg/dia × 0,9 kg = 3,6 mg/dia."]
+
+];
+
+/* ===================== Utilidades e estado ===================== */
+const TN={G:"Gestação",L:"Lactação",I:"Infância",E:"Exames"};
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=ld("p1_done",[]),rev=ld("p1_rev",[]),wrong=ld("p1_wrong",[]);
+const main=$("#main");
+const strip=h=>h.replace(/<[^>]+>/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ");
+T.forEach(t=>t.txt=strip(t.t+" "+t.s+" "+t.p+" "+t.sec.map(s=>s[0]+" "+s[1]).join(" ")));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===================== Menu lateral ===================== */
+function buildSide(cur,filter){
+  const groups=[...new Set(T.map(t=>t.g))];
+  const pct=Math.round(done.length/T.length*100);
+  let h=`<a href="#/inicio" class="${cur=="inicio"?"on":""}">Início</a><a href="#/flashcards" class="${cur=="flashcards"?"on":""}">Flashcards</a><a href="#/simulado" class="${cur=="simulado"?"on":""}">Simulado</a><a href="#/calculadoras" class="${cur=="calculadoras"?"on":""}">Calculadoras</a><a href="#/banco" class="${cur=="banco"?"on":""}">Banco de questões</a><a href="#/revisao" class="${cur=="revisao"?"on":""}">Revisão (${rev.length+wrong.length})</a><div class=bar><i style="width:${pct}%"></i></div><small>${done.length} de ${T.length} assuntos estudados</small>`;
+  groups.forEach(g=>{
+    const l=T.filter(t=>t.g==g&&(!filter||filter.includes(t.id)));
+    if(l.length)h+=`<h3>${g}</h3>`+l.map(t=>`<a href="#/${t.id}" class="${cur==t.id?"on":""} ${done.includes(t.id)?"ok":""}">${t.t}</a>`).join("");
+  });
+  $("#side").innerHTML=h;
+}
+
+/* ===================== Views ===================== */
+function home(){
+  const groups=[...new Set(T.map(t=>t.g))];
+  return `<p class=crumb>Nutrição · UNINASSAU</p><h1>Materno-Infantil: 1ª e 2ª provas</h1><p>Revisão de Gestação, Lactação/Aleitamento, Infância e Exames laboratoriais, com resumos, flashcards, simulados, banco de questões e calculadoras.</p><div class="call sum"><b>Escopo</b><p>Esta versão reúne tudo da 1ª prova (teoria de gestação e lactação) mais o conteúdo novo da 2ª: cálculos de energia, infância, exames e suplementação. Os itens marcados como "complemento" não estão nos slides.</p></div>
+  <div class=tl aria-label="Linha do tempo"><div class=a>1º tri</div><div class=b>2º tri</div><div class=c>3º tri</div><div class=d>Lactação</div></div><small>40 semanas de gestação e, em seguida, o período de lactação.</small>
+  <div class=stats><div><b>${T.length}</b>assuntos</div><div><b>${F.length}</b>flashcards</div><div><b>${B.length}</b>questões</div><div><b>${Math.round(done.length/T.length*100)}%</b>concluído</div></div>
+  <div class=row><a class="btn pri" href="#/${T[0].id}">Começar a estudar</a><a class=btn href="#/calculadoras">Calculadoras</a><a class=btn href="#/flashcards">Flashcards</a><a class=btn href="#/simulado">Simulado</a><a class=btn href="#/banco">Banco de questões</a></div>`+
+  groups.map(g=>`<h2 style="margin-top:28px">${g}</h2><div class=grid>${T.filter(t=>t.g==g).map(t=>`<a class=tc href="#/${t.id}"><b>${t.t}</b><span>${t.s.slice(0,90)}…</span></a>`).join("")}</div>`).join("");
+}
+function topic(t){
+  const i=T.indexOf(t),pv=T[i-1],nx=T[i+1];
+  return `<article><p class=crumb>${t.g}</p><h1>${t.t}</h1>
+  <div class="call sum"><b>Resumo rápido</b><p>${t.s}</p></div><div class="call exam"><b>Cai em prova</b><p>${t.p}</p></div>
+  <div class=tools><button data-a=all>Expandir tudo</button><button data-a=none>Recolher tudo</button><button class=pri data-a=done data-id="${t.id}">${done.includes(t.id)?"✓ Estudado":"Marcar como estudado"}</button></div>
+  ${t.sec.map((s,k)=>`<details ${k==0?"open":""}><summary>${s[0]}</summary><div class=bd>${s[1]}</div></details>`).join("")}
+  <nav class=pn aria-label="Navegação entre assuntos">${pv?`<a href="#/${pv.id}">Anterior: ${pv.t}</a>`:"<span></span>"}${nx?`<a href="#/${nx.id}">Próximo: ${nx.t}</a>`:`<a href="#/flashcards">Ir para os flashcards</a>`}</nav></article>`;
+}
+/* Flashcards */
+let fl={order:F.map((_,i)=>i),i:0,flip:false,only:false};
+function flash(){
+  const ids=fl.only?fl.order.filter(i=>rev.includes(i)):fl.order;
+  const tog=`<label><input type=checkbox data-a=only ${fl.only?"checked":""}> Só cartões para revisar (${rev.length})</label>`;
+  if(!ids.length)return `<h1>Flashcards</h1><p>${tog}</p><div class=call sum>Nenhum cartão marcado para revisão. Desmarque o filtro ou marque cartões com “Revisar depois”.</div>`;
+  if(fl.i>=ids.length)fl.i=0;
+  const id=ids[fl.i];
+  return `<h1>Flashcards</h1><p>${tog}</p><p>Cartão ${fl.i+1} de ${ids.length}</p>
+  <div class="fc ${fl.flip?"back":""}" tabindex=0 role=button data-a=flip aria-label="Virar cartão"><div>${fl.flip?F[id][1]:F[id][0]}<small>${fl.flip?"Resposta":"Toque para ver a resposta"}</small></div></div>
+  <div class=row><button class=btn data-a=fprev>Anterior</button><button class=btn data-a=flip>Virar</button><button class=btn data-a=fnext>Próximo</button><button class=btn data-a=shuf>Embaralhar</button></div>
+  <div class=row style="margin-top:10px"><button class="btn pri" data-a=know data-id=${id}>Já sei</button><button class=btn data-a=later data-id=${id}>${rev.includes(id)?"Marcado para revisão":"Revisar depois"}</button></div>`;
+}
+/* Simulado */
+const LT=["A","B","C","D"];
+const addW=n=>{if(!wrong.includes(n)){wrong.push(n);sv("p1_wrong",wrong)}};
+function pick(arr,n){const th=["G","L","I","E"],pl=th.map(t=>arr.filter(i=>B[i][1]==t)),r=[];let k=Math.floor(Math.random()*4);while(r.length<n&&pl.some(p=>p.length)){const p=pl[k%4];if(p.length)r.push(p.shift());k++}return r}
+let sm=null;
+function mkSim(){
+  let seen=ld("p1_seen",[]);
+  const all=B.map((_,i)=>i),ord=a=>shuffle(a).sort((x,y)=>seen.includes(x)-seen.includes(y));
+  const cl=pick(ord(all.filter(i=>B[i][0]=="c")),10),op=[];
+  seen=seen.concat(cl,op);if(seen.length>=B.length)seen=[];sv("p1_seen",seen);
+  return{qs:shuffle(cl.concat(op)).map(i=>({i,p:B[i][0]=="c"?shuffle([0,1,2,3]):null})),i:0,ans:null,txt:"",show:false,self:null,cs:0,os:0};
+}
+function sim(){
+  if(!sm)return `<h1>Simulado</h1><p>Cada simulado sorteia 10 questões fechadas do banco (como na prova), misturando Gestação, Lactação, Infância e Exames. Questões e alternativas são embaralhadas, e o sorteio prioriza as que você ainda não viu.</p><button class="btn pri" data-a=sstart>Iniciar simulado</button>`;
+  if(sm.i>=sm.qs.length){
+    const t=Math.round((sm.cs+sm.os)/10*100);
+    return `<h1>Resultado</h1><div class=stats><div><b>${sm.cs}/10</b>acertos</div><div><b>${t}%</b>aproveitamento</div></div><p>As questões erradas foram salvas na aba Revisão.</p><div class=row><button class="btn pri" data-a=sstart>Novo simulado</button><a class=btn href="#/revisao">Ver revisão</a></div>`;
+  }
+  const s=sm.qs[sm.i],q=B[s.i],last=sm.i+1>=sm.qs.length;
+  const head=`<p class=crumb>Questão ${sm.i+1} de 10 · ${q[0]=="c"?"Fechada":"Discursiva"} · ${TN[q[1]]}</p><h2 style="font-size:1.2rem">${q[2]}</h2>`;
+  if(q[0]=="c"){
+    const ops=s.p.map((k,pos)=>{let c="";if(sm.ans!==null){if(k==q[4])c="ok";else if(k==sm.ans)c="no"}
+      return `<button class="op ${c}" data-a=sopt data-k=${k} ${sm.ans!==null?"disabled":""}>${LT[pos]}) ${q[3][k]}</button>`}).join("");
+    return head+`<div role=group>${ops}</div>`+(sm.ans!==null?`<div class=ex><b>${sm.ans==q[4]?"Correto.":"Incorreto."}</b> Gabarito: ${LT[s.p.indexOf(q[4])]}. ${q[5]}</div><button class="btn pri" data-a=snext>${last?"Ver resultado":"Próxima questão"}</button>`:"");
+  }
+  const sb=v=>`<button class="btn ${sm.self===v?"pri":""}" data-a=sself data-v=${v}>`;
+  return head+`<textarea id=ta rows=7 placeholder="Escreva sua resposta antes de ver o espelho…" ${sm.show?"readonly":""}>${sm.txt.replace(/</g,"&lt;")}</textarea>`+(!sm.show
+    ?`<div class=row style="margin-top:10px"><button class="btn pri" data-a=sshow>Ver espelho de correção</button></div>`
+    :`<div class=ex><b>Espelho de correção</b><p>${q[3]}</p></div><p><b>Como você se saiu?</b></p><div class=row>${sb(1)}Acertei</button>${sb(0.5)}Acertei em parte</button>${sb(0)}Errei</button></div>`+(sm.self!==null?`<div class=row style="margin-top:12px"><button class="btn pri" data-a=snext>${last?"Ver resultado":"Próxima questão"}</button></div>`:""));
+}
+/* Banco de questões */
+let bk={t:"c",g:"all"};
+function bank(){
+  const idx=B.map((_,i)=>i).filter(i=>(bk.t=="all"||B[i][0]==bk.t)&&(bk.g=="all"||B[i][1]==bk.g));
+  const ch=(k,v,l)=>`<button class="btn ${bk[k]==v?"pri":""}" data-a=bf data-k=${k} data-v=${v}>${l}</button>`;
+  return `<h1>Banco de questões</h1><p>${B.length} questões (${B.filter(x=>x[0]=="c").length} fechadas e ${B.filter(x=>x[0]=="a").length} discursivas). Os simulados são sorteados daqui. Tente responder antes de abrir o gabarito.</p><div class=row>${ch("t","all","Todas")}${ch("t","c","Fechadas")}${ch("t","a","Discursivas")}</div><div class=row style="margin-top:8px">${ch("g","all","Todos os temas")}${ch("g","G","Gestação")}${ch("g","L","Lactação")}${ch("g","I","Infância")}${ch("g","E","Exames")}</div><p>${idx.length} questão(ões) exibida(s).</p>`+idx.map(i=>{
+    const q=B[i];
+    const body=q[0]=="c"
+      ?`<ol type=A>${q[3].map(o=>`<li>${o}</li>`).join("")}</ol><details><summary>Ver gabarito</summary><div class=bd><b>${LT[q[4]]}.</b> ${q[5]}</div></details>`
+      :`<textarea rows=5 placeholder="Escreva sua resposta…"></textarea><details style="margin-top:10px"><summary>Ver espelho de correção</summary><div class=bd>${q[3]}</div></details>`;
+    return `<details><summary><span>Q${i+1}. ${q[2]}</span></summary><div class=bd><small>${TN[q[1]]} · ${q[0]=="c"?"Fechada":"Discursiva"}</small>${body}</div></details>`}).join("");
+}
+/* Revisão */
+function review(){
+  const c=rev.map(i=>`<div class=rv><b>${F[i][0]}</b><p>${F[i][1]}</p><button class=btn data-a=rm data-id=${i}>Remover</button></div>`).join("");
+  const w=wrong.map(n=>{const q=B[n];return `<div class=rv><b>${q[2]}</b><p>${q[0]=="c"?"Resposta: "+q[3][q[4]]+". "+q[5]:"Espelho: "+q[3]}</p><button class=btn data-a=rmq data-id=${n}>Remover</button></div>`}).join("");
+  return `<h1>Revisão</h1><p>Cartões marcados e questões erradas ficam aqui (salvos neste aparelho).</p>
+  <h2>Flashcards para revisar (${rev.length})</h2>${c||"<p>Nada por aqui ainda.</p>"}${rev.length?`<button class="btn pri" data-a=revgo>Estudar estes cartões</button>`:""}
+  <h2 style="margin-top:24px">Questões para rever (${wrong.length})</h2>${w||"<p>Nenhuma questão por aqui.</p>"}`;
+}
+function results(q){
+  const k=norm(q),r=T.filter(t=>norm(t.txt).includes(k));
+  buildSide("",r.map(t=>t.id));
+  const hl=s=>{const i=norm(s).indexOf(k);return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)};
+  main.innerHTML=`<h1>Busca</h1><p>${r.length} resultado(s) para “${q.replace(/</g,"&lt;")}”.</p><div class=grid>`+r.map(t=>{
+    const i=norm(t.txt).indexOf(k),sn=t.txt.slice(Math.max(0,i-50),i+90);
+    return `<a class=tc href="#/${t.id}"><b>${t.t}</b><span>…${hl(sn)}…</span></a>`}).join("")+`</div>`+(r.length?"":"<p>Tente outra palavra, como “ferro”, “pega” ou “insulina”.</p>");
+}
+
+/* ===================== Calculadoras ===================== */
+let ct="ig",cv={};
+const CT=[["ig","Idade gestacional"],["ganho","IMC e ganho de peso"],["eg","Energia da gestante"],["en","Energia da nutriz"],["ec","Criança"]];
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const CF={
+ ig:[["dum","DUM (data da última menstruação)","date",""],["cons","Data da consulta","date",hoje()],["dsc","Dia exato da DUM","sel","0",[["0","Sei o dia exato"],["5","Não sei: início do mês (dia 5)"],["15","Não sei: meio do mês (dia 15)"],["25","Não sei: final do mês (dia 25)"]]]],
+ ganho:[["gpp","Peso pré-gestacional (kg)","num","60"],["gh","Altura (m)","num","1.65"],["gpa","Peso atual (kg)","num","66"],["gig","Idade gestacional (semanas)","num","24"]],
+ eg:[["em","Método","sel","d23",[["d23","Diretrizes 2023 (2º e 3º tri)"],["dri","DRI: EER + 8 × IG + 180"],["rda","RDA: TMB × FA + 300 kcal"]]],["eid","Idade (anos)","num","28"],["epp","Peso pré-gestacional (kg)","num","60"],["epa","Peso atual (kg)","num","66"],["eal","Altura (cm)","num","165"],["eig","Idade gestacional (semanas)","num","24"],["epal","Nível de atividade (Diretrizes 2023 e DRI)","sel","2",[["1","Inativo / sedentário"],["2","Baixo ativo / pouco ativo"],["3","Ativo"],["4","Muito ativo"]]],["efa","FA para o método RDA","sel","1.56",[["1.56","Leve (1,56)"],["1.64","Moderada (1,64)"],["1.82","Intensa (1,82)"]]],["ech","Carboidratos (% do VET)","num","55"],["ept","Proteína (g/kg de peso atual)","num","1.1"]],
+ en:[["nm","Método","sel","fao",[["fao","FAO/ONU (TMB × NAF + acréscimo)"],["iom","DRI/IOM (EER + acréscimo)"]]],["nid","Idade (anos)","num","28"],["npe","Peso atual (kg)","num","65"],["nal","Altura (cm)","num","163"],["nna","Atividade (NAF)","sel","1",[["1","Sedentário"],["2","Moderado"],["3","Vigoroso"]]],["nse","Semestre pós-parto","sel","1",[["1","1º semestre (0 a 6 meses)"],["2","2º semestre (7 a 12 meses)"]]],["npd","Peso desejável para a proteína (kg)","num","60"],["npl","Energia descontada para perda de peso (kcal)","num","0"]],
+ ec:[["cs","Sexo","sel","m",[["m","Menino"],["f","Menina"]]],["cid","Idade (anos, ex.: 6 ou 2,5)","num","6"],["cpe","Peso (kg)","num","20"],["cal","Estatura (cm)","num","115"],["cm","Equação do GEB","sel","oms",[["oms","OMS (só peso)"],["sch","Schofield (peso e estatura)"]]],["cfa","FA para o GET (ex.: 1,2 a 1,5)","num","1.4"],["cnv","Nível de atividade para o EER (3 a 18 anos)","sel","2",[["1","Sedentário"],["2","Pouco ativo"],["3","Ativo"],["4","Muito ativo"]]]]
+};
+function calc(){
+  const f=CF[ct].map(([id,l,t,d,o])=>{
+    const v=cv[id]!==undefined?cv[id]:d;
+    const inp=t=="sel"?`<select class=ci id=${id}>${o.map(x=>`<option value="${x[0]}" ${String(v)==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select>`
+      :`<input class=ci id=${id} type=${t=="num"?"number":"date"} ${t=="num"?"step=any inputmode=decimal":""} value="${v}">`;
+    return `<label class=fl><span>${l}</span>${inp}</label>`}).join("");
+  const tabs=CT.map(x=>`<button class="btn ${ct==x[0]?"pri":""}" data-a=ctab data-v=${x[0]}>${x[1]}</button>`).join("");
+  return `<h1>Calculadoras</h1><p>Ferramentas de estudo para treinar as contas dos slides. Os campos já vêm com o exemplo da aula; troque pelos seus valores. Não substituem o julgamento clínico.</p><div class=row>${tabs}</div><div class=cf>${f}</div><div class=ex id=cres aria-live=polite></div>`;
+}
+const gv=id=>{const e=document.getElementById(id);return e?e.value:""};
+const nv=id=>parseFloat(String(gv(id)).replace(",","."));
+const fm=(x,d=0)=>x.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const okn=(...a)=>a.every(x=>isFinite(x)&&x>0);
+function macrosHtml(vet,chP,ptG,pesoP){
+  const cK=vet*chP/100,cG=cK/4,pK=ptG*4,pP=pK/vet*100,lP=100-chP-pP,lK=vet*lP/100,lG=lK/9;
+  const ref=[["Café da manhã",25],["Lanche da manhã",5],["Almoço",35],["Lanche da tarde",5],["Jantar",25],["Lanche da noite",5]];
+  return `<p><b>Macronutrientes:</b> carboidratos ${fm(cG,1)} g (${fm(cK)} kcal, ${fm(chP,1)}%); proteínas ${fm(ptG,1)} g (${fm(pK)} kcal, ${fm(pP,1)}%); lipídios ${fm(lG,1)} g (${fm(lK)} kcal, ${fm(lP,1)}%).</p>`+
+  (lP<15||lP>30?`<p><small>Obs.: a referência de lipídios é 15 a 30% do VET; aqui os lipídios (o que sobra) ficaram em ${fm(lP,1)}%. Ajuste os percentuais se a professora pedir dentro da faixa.</small></p>`:"")+
+  `<div class=tw><table><tr><th>Refeição<th>% VET<th>kcal<th>CHO (g)<th>PTN (g)<th>LIP (g)</tr>`+ref.map(r=>`<tr><td>${r[0]}<td>${r[1]}%<td>${fm(vet*r[1]/100)}<td>${fm(cG*r[1]/100,1)}<td>${fm(ptG*r[1]/100,1)}<td>${fm(lG*r[1]/100,1)}</tr>`).join("")+`</table></div>`;
+}
+function calcRun(){
+  const R=$("#cres");if(!R)return;let h="";
+  if(ct=="ig"){
+    const d=gv("dum"),c=gv("cons"),s=+gv("dsc");
+    if(!d||!c)h="Preencha as duas datas.";
+    else{const p=d.split("-").map(Number);const a=Date.UTC(p[0],p[1]-1,s||p[2]),dias=Math.round((Date.parse(c)-a)/864e5);
+      if(dias<0)h="A data da consulta precisa ser depois da DUM.";
+      else{const sem=Math.floor(dias/7),r=dias%7,tri=sem<=13?1:sem<=27?2:3;
+        h=`<b>${dias} dias</b> entre a DUM${s?` (dia ${s} assumido)`:""} e a consulta.<br>${dias} ÷ 7 = <b>${sem} semanas e ${r} dia(s)</b> (${fm(dias/7,1)} semanas), ou seja, <b>${tri}º trimestre</b>.<br><small>O exemplo do slide usa meses de 30 dias; aqui a conta usa os dias reais do calendário.</small>`}}
+  }
+  else if(ct=="ganho"){
+    const pp=nv("gpp"),hh=nv("gh"),pa=nv("gpa"),ig=nv("gig");
+    if(!okn(pp,hh)){h="Informe peso pré-gestacional e altura.";}
+    else{
+      const imc=pp/(hh*hh),k=imc<18.5?"b":imc<25?"e":imc<30?"s":"o",nm={b:"Baixo peso",e:"Eutrofia",s:"Sobrepeso",o:"Obesidade"}[k];
+      const G={b:[[0.2,1.2],[5.6,7.2],[9.7,12.2]],e:[[-1.8,0.7],[3.1,6.3],[8,12]],s:[[-1.6,-0.05],[2.3,3.7],[7,9]],o:[[-1.6,-0.05],[1.1,2.7],[5,7.2]]}[k];
+      h=`<b>IMC pré-gestacional:</b> ${fm(imc,1)} kg/m² (${nm}).<br><b>Ganho cumulativo recomendado (kg):</b> até 13 sem: ${fm(G[0][0],2)} a ${fm(G[0][1],2)}; até 27 sem: ${fm(G[1][0],1)} a ${fm(G[1][1],1)}; até 40 sem: ${fm(G[2][0],1)} a ${fm(G[2][1],1)}.`;
+      if(okn(pa)){const gan=pa-pp;h+=`<br><b>Ganho atual:</b> ${fm(gan,1)} kg.`;
+        if(okn(ig)){const i=ig<=13?0:ig<=27?1:2,lim=[13,27,40][i],f=G[i];
+          const st=gan<f[0]?"abaixo da faixa":gan>f[1]?"acima da faixa":"dentro da faixa";
+          h+=` Em relação à faixa até a ${lim}ª semana (${fm(f[0],2)} a ${fm(f[1],2)} kg): <b>${st}</b>.<br><small>Para a semana exata, confira a curva da Caderneta da Gestante. Nunca se orienta perda de peso na gestação.</small>`}}
+    }
+  }
+  else if(ct=="eg"){
+    const m=gv("em"),id=nv("eid"),pp=nv("epp"),pa=nv("epa"),al=nv("eal"),ig=nv("eig"),lv=+gv("epal"),fa=nv("efa"),ch=nv("ech"),pt=nv("ept");
+    if(!okn(id,pp,pa,al,ig)){h="Preencha idade, pesos, altura e idade gestacional.";}
+    else{
+      const imc=pp/((al/100)**2),dep=imc<18.5?300:imc<25?200:imc<30?150:-50,k=imc<18.5?"baixo peso":imc<25?"peso normal":imc<30?"sobrepeso":"obesidade";
+      let vet=0,det="";
+      if(m=="d23"){
+        if(ig<13){h="Diretrizes 2023 se aplicam ao 2º e 3º trimestres. No 1º trimestre não há acréscimo (use o EER pré-gestacional pelo método DRI).";}
+        else{const e=[[1131.20,0.34,12.15],[693.35,5.73,10.20],[-223.84,13.23,8.15],[-779.72,18.45,8.73]][lv-1];
+          vet=e[0]-2.04*id+e[1]*al+e[2]*pa+9.16*ig+dep;
+          det=`EER = ${fm(e[0],2)} − (2,04 × ${id}) + (${fm(e[1],2)} × ${al}) + (${fm(e[2],2)} × ${pa}) + (9,16 × ${ig}) + ${dep} (deposição: ${k}) = <b>${fm(vet,2)} kcal/dia</b>`}
+      }else if(m=="dri"){
+        const af=[1,1.12,1.27,1.45][lv-1],pre=354-6.91*id+af*(9.36*pp+726*al/100);
+        vet=ig>=13?pre+8*ig+180:pre;
+        det=`EER pré-gestacional = 354 − (6,91 × ${id}) + ${fm(af,2)} × (9,36 × ${pp} + 726 × ${fm(al/100,2)}) = ${fm(pre,1)} kcal.`+(ig>=13?`<br>2º/3º trimestre: + (8 × ${ig}) + 180 = <b>${fm(vet,1)} kcal/dia</b>`:`<br>1º trimestre: sem acréscimo = <b>${fm(vet,1)} kcal/dia</b>`)+`<br><small>AF usados: 1,00 / 1,12 / 1,27 / 1,45 (valores-padrão da DRI para mulheres).</small>`;
+      }else{
+        const tmb=id<18?12.2*pp+746:id<30?14.7*pp+496:8.7*pp+829,get=tmb*fa;
+        vet=ig>=13?get+300:get;
+        det=`TMB = ${fm(tmb,1)} kcal; GET = ${fm(tmb,1)} × ${fm(fa,2)} = ${fm(get,1)} kcal.`+(ig>=13?`<br>+ 300 kcal (a partir do 2º trimestre) = <b>${fm(vet,1)} kcal/dia</b>`:`<br>1º trimestre: sem acréscimo = <b>${fm(vet,1)} kcal/dia</b>`)+`<br><small>O método RDA usa o peso pré-gestacional.</small>`;
+      }
+      if(vet>0){h=`<b>IMC pré-gestacional:</b> ${fm(imc,1)} (${k}).<br>${det}`+(okn(ch,pt)?macrosHtml(vet,ch,pt*pa,pa):"<p>Informe % de carboidratos e g/kg de proteína para ver os macros.</p>")}
+    }
+  }
+  else if(ct=="en"){
+    const m=gv("nm"),id=nv("nid"),p=nv("npe"),al=nv("nal"),na=+gv("nna"),se=+gv("nse"),pd=nv("npd"),pl=nv("npl")||0;
+    if(!okn(id,p,al)){h="Preencha idade, peso e altura.";}
+    else{
+      let vet,det;
+      if(m=="fao"){const tmb=id<30?14.818*p+486.6:8.126*p+845.6,naf=[1.53,1.76,2.25][na-1],ac=se==1?675:460;vet=tmb*naf+ac-pl;
+        det=`TMB = ${fm(tmb,1)}; GE = ${fm(tmb,1)} × ${fm(naf,2)} = ${fm(tmb*naf,1)}; + ${ac} (lactação, ${se}º semestre) − ${fm(pl)} (perda de peso) = <b>${fm(vet)} kcal/dia</b>`}
+      else{const naf=[1,1.27,1.45][na-1],eer=354-6.91*id+naf*(9.36*p+726*al/100),ac=se==1?500:400;vet=eer+ac-pl;
+        det=`EER = 354 − (6,91 × ${id}) + ${fm(naf,2)} × (9,36 × ${p} + 726 × ${fm(al/100,2)}) = ${fm(eer,1)}; + ${ac} (lactação, ${se}º semestre) − ${fm(pl)} (perda de peso) = <b>${fm(vet)} kcal/dia</b>`}
+      h=det+(vet<1800?`<p><b>Atenção:</b> abaixo do piso de 1.800 kcal/dia. Evite consumo energético inferior a isso na nutriz.</p>`:`<p>Acima do piso de segurança de 1.800 kcal/dia.</p>`);
+      if(okn(pd)){const ad=se==1?19:12.5;h+=`<p><b>Proteína:</b> 1,1 g/kg × ${pd} kg + ${ad} g (${se}º semestre) = <b>${fm(1.1*pd+ad,1)} g/dia</b>.</p>`}
+      h+=`<small>Custo do leite: 540 kcal/dia (0–6 m) e 380 kcal/dia (7–12 m). Reserva materna de cerca de 170 kcal/dia no 1º semestre.</small>`;
+    }
+  }
+  else{
+    const sx=gv("cs"),id=nv("cid"),p=nv("cpe"),e=nv("cal"),fa=nv("cfa"),nv_=+gv("cnv"),meto=gv("cm");
+    if(!okn(id,p,e)||id>18){h="Preencha idade (até 18 anos), peso e estatura.";}
+    else{
+      const b=id<3?0:id<10?1:2;let geb;
+      if(meto=="oms"){geb=sx=="m"?[[60.9,-54],[22.7,495],[12.2,746]][b]:[[61,-51],[22.5,499],[17.5,651]][b];geb=geb[0]*p+geb[1]}
+      else{const q=sx=="m"?[[0.167,15.17,-617.6],[19.59,1.303,414.9],[16.25,1.372,515.5]][b]:[[16.252,10.232,-413.5],[16.969,1.618,371.2],[8.365,4.65,200]][b];geb=q[0]*p+q[1]*e+q[2]}
+      h=`<b>GEB (${meto=="oms"?"OMS":"Schofield"}, faixa ${["0–3","3–10","10–18"][b]} anos):</b> ${fm(geb)} kcal.`;
+      let get=geb;
+      if(okn(fa)){get=geb*fa;h+=`<br><b>GET</b> = ${fm(geb)} × ${fm(fa,2)} = <b>${fm(get)} kcal/dia</b>.`}
+      if(id>=3){const af=sx=="m"?[1,1.13,1.26,1.42][nv_-1]:[1,1.16,1.31,1.56][nv_-1],ad=id<9?20:25,h_=e/100;
+        const eer=sx=="m"?88.5-61.9*id+af*(26.7*p+903*h_)+ad:135.3-30.8*id+af*(10*p+934*h_)+ad;
+        h+=`<br><b>EER (${id<9?"3–8":"9–18"} anos):</b> ${sx=="m"?"88,5 − 61,9 × idade":"135,3 − 30,8 × idade"} + ${fm(af,2)} × (peso e estatura em m) + ${ad} = <b>${fm(eer)} kcal/dia</b>.`;get=eer}
+      const lp=id<4?[30,40]:[25,35],pp=id<4?[5,20]:[10,30],base=get;
+      h+=`<p><b>Macronutrientes sobre ${fm(base)} kcal:</b></p><div class=tw><table><tr><th>Macro<th>Faixa (% do VCT)<th>kcal<th>gramas</tr><tr><td>Carboidratos<td>45 a 65%<td>${fm(base*.45)} a ${fm(base*.65)}<td>${fm(base*.45/4)} a ${fm(base*.65/4)}</tr><tr><td>Lipídios<td>${lp[0]} a ${lp[1]}%<td>${fm(base*lp[0]/100)} a ${fm(base*lp[1]/100)}<td>${fm(base*lp[0]/900)} a ${fm(base*lp[1]/900)}</tr><tr><td>Proteínas<td>${pp[0]} a ${pp[1]}%<td>${fm(base*pp[0]/100)} a ${fm(base*pp[1]/100)}<td>${fm(base*pp[0]/400)} a ${fm(base*pp[1]/400)}</tr></table></div>`;
+    }
+  }
+  R.innerHTML=h;
+}
+
+/* ===================== Roteador ===================== */
+function route(){
+  $("#q").value="";document.body.classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  const id=location.hash.replace(/^#\//,"")||"inicio",t=T.find(x=>x.id==id);
+  let h,title="Materno-Infantil | Plataforma de Estudos";
+  if(t){h=topic(t);title=t.t+" | Materno-Infantil"}
+  else if(id=="flashcards"){h=flash();title="Flashcards | Materno-Infantil"}
+  else if(id=="calculadoras")h=calc();
+  else if(id=="simulado")h=sim();
+  else if(id=="banco")h=bank();
+  else if(id=="revisao")h=review();
+  else h=home();
+  main.innerHTML=h;document.title=title;buildSide(t?t.id:id);scrollTo(0,0);if($("#cres"))calcRun();
+}
+function redraw(){const y=scrollY;route_keep();scrollTo(0,y)}
+function route_keep(){ // re-renderiza a view atual sem limpar a busca
+  const id=location.hash.replace(/^#\//,"")||"inicio",t=T.find(x=>x.id==id);
+  main.innerHTML=t?topic(t):id=="flashcards"?flash():id=="calculadoras"?calc():id=="simulado"?sim():id=="banco"?bank():id=="revisao"?review():home();
+  buildSide(t?t.id:id);if($("#cres"))calcRun();
+}
+addEventListener("hashchange",route);
+
+/* ===================== Eventos ===================== */
+main.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
+  const ids=()=>fl.only?fl.order.filter(i=>rev.includes(i)):fl.order;
+  if(a=="all"||a=="none")main.querySelectorAll("details").forEach(d=>d.open=a=="all");
+  else if(a=="done"){const k=b.dataset.id;done=done.includes(k)?done.filter(x=>x!=k):done.concat(k);sv("p1_done",done);redraw();}
+  else if(a=="flip"){fl.flip=!fl.flip;redraw()}
+  else if(a=="fnext"){fl.i=(fl.i+1)%ids().length;fl.flip=false;redraw()}
+  else if(a=="fprev"){fl.i=(fl.i-1+ids().length)%ids().length;fl.flip=false;redraw()}
+  else if(a=="shuf"){fl.order=shuffle(fl.order);fl.i=0;fl.flip=false;redraw()}
+  else if(a=="know"){rev=rev.filter(x=>x!=id);sv("p1_rev",rev);fl.flip=false;if(fl.only&&fl.i>=ids().length)fl.i=0;else if(!fl.only)fl.i=(fl.i+1)%ids().length;redraw()}
+  else if(a=="later"){if(!rev.includes(id)){rev.push(id);sv("p1_rev",rev)}redraw()}
+  else if(a=="sstart"){sm=mkSim();redraw();scrollTo(0,0)}
+  else if(a=="sopt"){const k=+b.dataset.k,n=sm.qs[sm.i].i;sm.ans=k;if(k==B[n][4])sm.cs++;else addW(n);redraw()}
+  else if(a=="sshow"){sm.show=true;redraw()}
+  else if(a=="sself"){const v=+b.dataset.v,n=sm.qs[sm.i].i;sm.os+=v-(sm.self||0);sm.self=v;if(v<1)addW(n);redraw()}
+  else if(a=="snext"){sm.i++;sm.ans=null;sm.txt="";sm.show=false;sm.self=null;redraw();scrollTo(0,0)}
+  else if(a=="ctab"){ct=b.dataset.v;redraw()}
+  else if(a=="bf"){bk[b.dataset.k]=b.dataset.v;redraw()}
+  else if(a=="rm"){rev=rev.filter(x=>x!=id);sv("p1_rev",rev);redraw()}
+  else if(a=="rmq"){wrong=wrong.filter(x=>x!=id);sv("p1_wrong",wrong);redraw()}
+  else if(a=="revgo"){fl.only=true;fl.i=0;fl.flip=false;location.hash="#/flashcards"}
+});
+main.addEventListener("change",e=>{if(e.target.dataset.a=="only"){fl.only=e.target.checked;fl.i=0;fl.flip=false;redraw()}});
+main.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.dataset.a=="flip"){e.preventDefault();fl.flip=!fl.flip;redraw()}});
+main.addEventListener("input",e=>{if(e.target.classList.contains("ci")){cv[e.target.id]=e.target.value;calcRun();return}if(e.target.id=="ta"&&sm)sm.txt=e.target.value});
+$("#q").addEventListener("input",e=>{const v=e.target.value.trim();if(v.length<2){route_keep();return}results(v)});
+$("#q").addEventListener("keydown",e=>{if(e.key=="Escape"){e.target.value="";route_keep()}});
+$("#menuBtn").addEventListener("click",()=>{const o=document.body.classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)});
+$("#ov").addEventListener("click",()=>{document.body.classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false")});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&document.body.classList.contains("open")){document.body.classList.remove("open");$("#menuBtn").focus()}});
+$("#side").addEventListener("click",e=>{if(e.target.closest("a"))document.body.classList.remove("open")});
+const topBtn=$("#top");
+addEventListener("scroll",()=>{topBtn.style.display=scrollY>500?"block":"none"},{passive:true});
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+route();
+</script>
+</body>
+</html>
